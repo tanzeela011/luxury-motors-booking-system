@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
+import { fileURLToPath } from "node:url";
 import { connectDB } from "./config/db.js";
 import carRoutes from "./routes/carRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
@@ -47,6 +48,10 @@ app.use("/api/contacts", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/customer", customerRoutes);
 app.get("/api/customers", getAllCustomers);
+
+// -------------------- Frontend --------------------
+// Serve the website from the same server, so pages call the API at /api
+app.use(express.static(fileURLToPath(new URL("../frontend", import.meta.url))));
 
 // -------------------- Error Handling --------------------
 app.use(notFound);
