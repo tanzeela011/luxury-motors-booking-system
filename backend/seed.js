@@ -669,15 +669,115 @@ function buildSeedReviews(cars) {
     .filter(Boolean);
 }
 
+const SEED_ADDITIONAL_CUSTOMERS = [
+  {
+    profileKey: "customer-zainab-qureshi",
+    fullName: "Zainab Qureshi",
+    email: "zainab.qureshi@example.com",
+    phone: "+92 321 445 9821",
+    address: "42-B, Block 2, Clifton, Karachi, Pakistan",
+    preferredDealership: "Karachi Motors",
+    membershipTier: "VIP Member",
+    memberSince: "2022",
+    notes: "Interested in flagship Rolls-Royce SUVs and chauffeur-driven sedans.",
+    booking: { keyword: "Cullinan", date: "2027-02-05", time: "10:30 AM", status: "Approved", notes: "Chauffeur seating inspection scheduled." },
+  },
+  {
+    profileKey: "customer-faisal-mahmood",
+    fullName: "Faisal Mahmood",
+    email: "faisal.mahmood@example.com",
+    phone: "+92 300 842 1190",
+    address: "19-C, Gulberg III, Lahore, Pakistan",
+    preferredDealership: "Lahore Motors",
+    membershipTier: "Gold Member",
+    memberSince: "2023",
+    notes: "Prefers weekend afternoon grand tourer test drives.",
+    booking: { keyword: "Continental GT", date: "2027-02-11", time: "02:30 PM", status: "Pending", notes: "Comparing Mulliner interior trims." },
+  },
+  {
+    profileKey: "customer-saad-akram",
+    fullName: "Saad Akram",
+    email: "saad.akram@example.com",
+    phone: "+92 333 512 6640",
+    address: "House 7, Street 24, Sector F-7/2, Islamabad, Pakistan",
+    preferredDealership: "Islamabad Motors",
+    membershipTier: "VIP Member",
+    memberSince: "2021",
+    notes: "Collector focused on limited-production Porsche and McLaren models.",
+    booking: { keyword: "911 GT3", date: "2027-02-16", time: "11:30 AM", status: "Approved", notes: "Reviewing full PPF and service records." },
+  },
+  {
+    profileKey: "customer-ayesha-khan",
+    fullName: "Ayesha Khan",
+    email: "ayesha.khan@example.com",
+    phone: "+92 301 778 2310",
+    address: "House 31, Phase 6, DHA, Lahore, Pakistan",
+    preferredDealership: "Lahore Motors",
+    membershipTier: "Valued Customer",
+    memberSince: "2024",
+    notes: "Prefers hybrid or refined luxury sedans with full dealer warranty.",
+    booking: { keyword: "Phantom", date: "2027-02-20", time: "01:00 PM", status: "Pending", notes: "First showroom viewing appointment." },
+  },
+  {
+    profileKey: "customer-kamran-hayat",
+    fullName: "Kamran Hayat",
+    email: "kamran.hayat@example.com",
+    phone: "+92 312 609 3348",
+    address: "28-A, D-Ground, Peoples Colony, Faisalabad, Pakistan",
+    preferredDealership: "Faisalabad Motors",
+    membershipTier: "Gold Member",
+    memberSince: "2023",
+    notes: "Enjoys mid-engine supercars and enclosed home delivery.",
+    booking: { keyword: "Flying Spur", date: "2027-02-24", time: "04:00 PM", status: "Approved", notes: "Evaluating hybrid range for city commuting." },
+  },
+  {
+    profileKey: "customer-nadia-farooq",
+    fullName: "Nadia Farooq",
+    email: "nadia.farooq@example.com",
+    phone: "+92 345 901 2753",
+    address: "House 14, Street 5, Bahria Town Phase 7, Rawalpindi, Pakistan",
+    preferredDealership: "Rawalpindi Motors",
+    membershipTier: "Valued Customer",
+    memberSince: "2025",
+    notes: "Interested in AMG performance coupes and extended warranties.",
+    booking: { keyword: "GT R Gold", date: "2027-01-27", time: "09:30 AM", status: "Completed", notes: "Completed morning viewing and test drive." },
+  },
+  {
+    profileKey: "customer-omar-sheikh",
+    fullName: "Omar Sheikh",
+    email: "omar.sheikh@example.com",
+    phone: "+92 322 774 5812",
+    address: "Apartment 904, Emaar Crescent Bay, DHA Phase 8, Karachi, Pakistan",
+    preferredDealership: "Karachi Motors",
+    membershipTier: "Gold Member",
+    memberSince: "2022",
+    notes: "Frequent buyer requesting advance alerts on new Aston Martin arrivals.",
+    booking: { keyword: "GLS 600", date: "2027-02-28", time: "05:15 PM", status: "Pending", notes: "Comparing rear executive lounge options." },
+  },
+  {
+    profileKey: "customer-mariam-javed",
+    fullName: "Mariam Javed",
+    email: "mariam.javed@example.com",
+    phone: "+92 304 338 9104",
+    address: "House 52, Sector F-10/3, Islamabad, Pakistan",
+    preferredDealership: "Islamabad Motors",
+    membershipTier: "VIP Member",
+    memberSince: "2023",
+    notes: "Prefers private weekday consultations and bespoke exterior finishes.",
+    booking: { keyword: "Ghost", date: "2027-01-22", time: "11:30 AM", status: "Completed", notes: "Completed private viewing at Rawalpindi/Islamabad." },
+  },
+];
+
 async function seedDatabase() {
   const dashboardOnly = process.argv.includes("--dashboard-only");
   const reviewsOnly = process.argv.includes("--reviews-only");
+  const customersOnly = process.argv.includes("--customers-only");
 
   try {
     await connectDB();
 
     let cars = [];
-    if (dashboardOnly || reviewsOnly) {
+    if (dashboardOnly || reviewsOnly || customersOnly) {
       cars = await Car.find({}).sort({ featured: -1, createdAt: 1 });
       if (cars.length === 0) {
         throw new Error(
@@ -719,7 +819,7 @@ async function seedDatabase() {
       );
     }
 
-    if (!reviewsOnly) {
+    if (!reviewsOnly && !customersOnly) {
       // Insert default customer only if missing (never overwrite existing profile)
       let customer = await Customer.findOne({ profileKey: SEED_CUSTOMER.profileKey });
       if (!customer) {
@@ -756,8 +856,66 @@ async function seedDatabase() {
       );
     }
 
+    // Insert additional realistic customer profiles + matching bookings (idempotent)
+    if (!reviewsOnly) {
+      const findCarByKeyword = (keyword) =>
+        cars.find((car) => `${car.brand} ${car.model}`.toLowerCase().includes(keyword.toLowerCase())) ||
+        cars[0];
+
+      let insertedCustomers = 0;
+      let skippedCustomers = 0;
+      let insertedCustomerBookings = 0;
+
+      for (const entry of SEED_ADDITIONAL_CUSTOMERS) {
+        const { booking: bookingSpec, ...profileData } = entry;
+        let existingCustomer = await Customer.findOne({
+          $or: [
+            { profileKey: profileData.profileKey },
+            { email: profileData.email.toLowerCase() },
+          ],
+        });
+
+        if (!existingCustomer) {
+          existingCustomer = await Customer.create(profileData);
+          insertedCustomers += 1;
+        } else {
+          skippedCustomers += 1;
+        }
+
+        if (bookingSpec) {
+          const car = findCarByKeyword(bookingSpec.keyword);
+          if (car) {
+            const existingBooking = await Booking.findOne({
+              car: car._id,
+              customerEmail: profileData.email.toLowerCase(),
+              date: bookingSpec.date,
+              time: bookingSpec.time,
+            });
+            if (!existingBooking) {
+              await Booking.create({
+                car: car._id,
+                dealership: car.location || profileData.preferredDealership,
+                customerName: profileData.fullName,
+                customerEmail: profileData.email,
+                customerPhone: profileData.phone,
+                date: bookingSpec.date,
+                time: bookingSpec.time,
+                status: bookingSpec.status,
+                notes: bookingSpec.notes,
+              });
+              insertedCustomerBookings += 1;
+            }
+          }
+        }
+      }
+
+      console.log(
+        `Additional Customers: inserted ${insertedCustomers} new profile(s), skipped ${skippedCustomers} existing; inserted ${insertedCustomerBookings} booking(s).`
+      );
+    }
+
     // Insert only missing demo reviews (never delete or overwrite existing reviews)
-    if (!dashboardOnly) {
+    if (!dashboardOnly && !customersOnly) {
       const reviewDocs = buildSeedReviews(cars);
       let insertedReviewsCount = 0;
       let skippedReviewsCount = 0;

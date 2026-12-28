@@ -486,9 +486,16 @@
           avgScoreEl.innerHTML = `${summary.totalReviews > 0 ? summary.averageRating.toFixed(1) : "—"}<span> / 5</span>`;
         }
         if (avgStarsEl) {
-          avgStarsEl.outerHTML = renderStars(summary.averageRating, "lm-stars--lg").replace(
-            'class="lm-stars',
-            'id="summaryAvgStars" class="lm-stars'
+          const roundedAvg = Math.round(Number(summary.averageRating) || 0);
+          avgStarsEl.innerHTML = [1, 2, 3, 4, 5]
+            .map(
+              (n) =>
+                `<span class="lm-star ${n <= roundedAvg ? "lm-star--filled" : ""}">${starSvg(n <= roundedAvg)}</span>`
+            )
+            .join("");
+          avgStarsEl.setAttribute(
+            "aria-label",
+            `${Number(summary.averageRating || 0).toFixed(1)} out of 5 stars`
           );
         }
         if (totalCountEl) totalCountEl.textContent = String(summary.totalReviews || 0);
