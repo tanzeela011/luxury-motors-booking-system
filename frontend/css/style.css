@@ -1871,3 +1871,84 @@ button:disabled {
     transform: rotate(360deg);
   }
 }
+
+/* --------------------------------------------------------------------------
+   21. Dedicated Portal Selection Cards (Homepage)
+   -------------------------------------------------------------------------- */
+.portals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+.portal-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(2rem, 3.5vw, 2.75rem);
+  background: linear-gradient(145deg, #0b1830 0%, #112548 100%);
+  color: var(--text-light);
+  border: 1px solid rgba(200, 169, 110, 0.28);
+  border-top: 3px solid var(--gold);
+  box-shadow: var(--shadow-soft);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.portal-card--admin {
+  background: linear-gradient(145deg, #0a0a0b 0%, #0f1b2d 100%);
+  border-top-color: rgba(200, 169, 110, 0.7);
+}
+
+.portal-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-deep);
+  border-color: var(--gold);
+}
+
+.portal-card__icon {
+  width: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(200, 169, 110, 0.38);
+  background: rgba(200, 169, 110, 0.12);
+  color: var(--gold-light);
+  margin-bottom: 1.5rem;
+}
+
+.portal-card__icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.portal-card__eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.portal-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--bg-white);
+  margin-bottom: 0.85rem;
+}
+
+.portal-card__text {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  color: rgba(232, 238, 248, 0.78);
+  margin-bottom: 1.85rem;
+  flex: 1;
+}
+
+.portal-card .btn {
+  margin-top: auto;
+}

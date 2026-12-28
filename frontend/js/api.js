@@ -65,7 +65,7 @@
 
   /**
    * GET /api/cars with optional query parameters:
-   * { search, brand, featured, sort }
+   * { search, brand, featured, available, sort }
    */
   async function getCars(params = {}) {
     const query = new URLSearchParams();
@@ -78,6 +78,11 @@
     }
     if (params.featured === true || params.featured === "true") {
       query.set("featured", "true");
+    }
+    if (params.available === true || params.available === "true") {
+      query.set("available", "true");
+    } else if (params.available === false || params.available === "false") {
+      query.set("available", "false");
     }
     if (params.sort && params.sort !== "featured") {
       query.set("sort", params.sort);
@@ -129,6 +134,19 @@
   }
 
   /**
+   * Ensures every booking object exposes a consistent `id` property
+   * and normalizes its populated `car` document.
+   */
+  function normalizeBooking(booking) {
+    if (!booking || typeof booking !== "object") return booking;
+    return {
+      ...booking,
+      id: booking.id || booking._id,
+      car: booking.car && typeof booking.car === "object" ? normalizeCar(booking.car) : booking.car,
+    };
+  }
+
+  /**
    * POST /api/contacts
    */
   async function submitContact(contactData) {
@@ -136,6 +154,87 @@
       method: "POST",
       body: JSON.stringify(contactData),
     });
+  }
+
+  /**
+   * GET /api/bookings with optional status filter
+   */
+  async function getBookings(status = "all") {
+    const query = status && status !== "all" ? `?status=${encodeURIComponent(status)}` : "";
+    const res = await request(`/bookings${query}`);
+    const list = Array.isArray(res?.data) ? res.data : [];
+    return {
+      bookings: list.map(normalizeBooking),
+      summary: res?.summary || {
+        total: list.length,
+        pending: 0,
+        approved: 0,
+        completed: 0,
+        cancelled: 0,
+      },
+    };
+  }
+
+  /**
+   * POST /api/bookings
+   */
+  async function createBooking(bookingData) {
+    const res = await request("/bookings", {
+      method: "POST",
+      body: JSON.stringify(bookingData),
+    });
+    return normalizeBooking(res?.data);
+  }
+
+  /**
+   * PATCH /api/bookings/:id/cancel
+   */
+  async function cancelBooking(id) {
+    const res = await request(`/bookings/${encodeURIComponent(id)}/cancel`, {
+      method: "PATCH",
+    });
+    return normalizeBooking(res?.data);
+  }
+
+  /**
+   * PATCH /api/bookings/:id/status
+   */
+  async function updateBookingStatus(id, status) {
+    const res = await request(`/bookings/${encodeURIComponent(id)}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+    return {
+      booking: normalizeBooking(res?.data),
+      summary: res?.summary || null,
+    };
+  }
+
+  /**
+   * GET /api/customers (read-only deduplicated list)
+   */
+  async function getCustomers() {
+    const res = await request("/customers");
+    return Array.isArray(res?.data) ? res.data : [];
+  }
+
+  /**
+   * GET /api/customer
+   */
+  async function getCustomerProfile() {
+    const res = await request("/customer");
+    return res?.data || null;
+  }
+
+  /**
+   * PUT /api/customer
+   */
+  async function updateCustomerProfile(profileData) {
+    const res = await request("/customer", {
+      method: "PUT",
+      body: JSON.stringify(profileData),
+    });
+    return res?.data || null;
   }
 
   // Shared formatting & security helpers
@@ -171,6 +270,13 @@
     updateCar,
     deleteCar,
     submitContact,
+    getBookings,
+    createBooking,
+    cancelBooking,
+    updateBookingStatus,
+    getCustomers,
+    getCustomerProfile,
+    updateCustomerProfile,
     formatPrice,
     formatCompactValue,
     escapeHtml,

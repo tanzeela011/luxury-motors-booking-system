@@ -21,13 +21,13 @@ function escapeRegex(text) {
 }
 
 /**
- * @desc    Get all cars (supports ?search=, ?brand=, ?featured=, ?sort=)
+ * @desc    Get all cars (supports ?search=, ?brand=, ?featured=, ?available=, ?sort=)
  * @route   GET /api/cars
  * @access  Public
  */
 export async function getAllCars(req, res, next) {
   try {
-    const { search, brand, featured, sort } = req.query;
+    const { search, brand, featured, available, sort } = req.query;
     const filter = {};
 
     // Filter by marque / brand (case-insensitive exact match)
@@ -38,6 +38,13 @@ export async function getAllCars(req, res, next) {
     // Filter featured cars
     if (featured === "true") {
       filter.featured = true;
+    }
+
+    // Filter by availability (legacy records without the field count as available)
+    if (available === "true") {
+      filter.available = { $ne: false };
+    } else if (available === "false") {
+      filter.available = false;
     }
 
     // Search across brand, model, or description
@@ -118,6 +125,7 @@ export async function createCar(req, res, next) {
       location,
       badge,
       featured,
+      available,
       image,
       gallery,
       description,
@@ -142,6 +150,7 @@ export async function createCar(req, res, next) {
       location,
       badge: badge || (isFeatured ? "Featured" : "Available"),
       featured: isFeatured,
+      available: available === undefined ? true : Boolean(available),
       image: imagePath,
       gallery: Array.isArray(gallery) && gallery.length > 0 ? gallery : [imagePath],
       description,
@@ -178,6 +187,9 @@ export async function updateCar(req, res, next) {
     }
     if (updates.featured !== undefined && updates.badge === undefined) {
       updates.badge = updates.featured ? "Featured" : "Available";
+    }
+    if (updates.available !== undefined) {
+      updates.available = Boolean(updates.available);
     }
 
     const updatedCar = await Car.findByIdAndUpdate(req.params.id, updates, {

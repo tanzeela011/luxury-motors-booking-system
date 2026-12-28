@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import { connectDB } from "./config/db.js";
 import Car from "./models/Car.js";
 import Contact from "./models/Contact.js";
+import Booking from "./models/Booking.js";
+import Customer from "./models/Customer.js";
 
 dotenv.config();
 
@@ -19,7 +21,7 @@ const SEED_CARS = [
     power: "591 hp",
     color: "Black Diamond Metallic (Darkened Brightwork)",
     interior: "Seashell Ivory Leather & Technical Carbon",
-    location: "Mayfair Flagship Salon, London",
+    location: "Karachi Motors",
     badge: "Featured",
     featured: true,
     image: "images/car-phantom.jpg",
@@ -30,14 +32,14 @@ const SEED_CARS = [
       "images/car-maybach.jpg",
     ],
     description:
-      "Finished in triple Obsidian Black with darkened brightwork and forged multi-spoke wheels, this 2025 Cullinan Black Badge delivers commanding presence with effortless refinement. Commissioned with the signature Shooting Star Headliner, rear lounge seating, and bespoke dark veneer trim, its twin-turbocharged V12 glides silently across any boulevard or grand touring route.",
+      "Finished in Obsidian Black with darkened trim and forged multi-spoke wheels, this 2025 Cullinan Black Badge offers commanding road presence and smooth V12 performance. Equipped with the Starlight Headliner, rear lounge seating, and dark veneer trim, it is ideal for both city drives and long highway trips.",
     highlights: [
       "Shooting Star Headliner",
       "Darkened Pantheon Grille & Spirit of Ecstasy",
       "Rear Theatre & Lounge Seating",
-      "Bespoke Audio Reference System",
+      "Premium Audio Reference System",
       "22-Inch Forged Part-Polished Wheels",
-      "Full Factory Warranty & Dossier",
+      "Full Factory Warranty & Service Records",
     ],
   },
   {
@@ -52,7 +54,7 @@ const SEED_CARS = [
     power: "650 hp",
     color: "Glacier Pearl White / Bronze Trim",
     interior: "Saddle Tan Quilted Leather & Open-Pore Walnut",
-    location: "Geneva Lakefront Gallery",
+    location: "Lahore Motors",
     badge: "New Arrival",
     featured: true,
     image: "images/car-continental.jpg",
@@ -63,14 +65,14 @@ const SEED_CARS = [
       "images/showroom.jpg",
     ],
     description:
-      "Presented in luminous Glacier Pearl White paired with satin bronze forged wheels and a warm tan hide cabin, this Continental GT Speed pairs timeless British grand touring poise with the final evolution of Bentley's iconic W12 powertrain.",
+      "Presented in Glacier Pearl White paired with satin bronze forged wheels and a warm tan leather cabin, this Continental GT Speed combines timeless grand touring comfort with Bentley's iconic W12 powertrain.",
     highlights: [
       "Mulliner Driving Specification",
       "Naim for Bentley Audio System",
       "Rotating Three-Sided Dashboard Display",
       "Carbon Ceramic Braking System",
       "Active All-Wheel Drive & Rear Steering",
-      "Single Private Collector Ownership",
+      "Single Owner Vehicle History",
     ],
   },
   {
@@ -85,8 +87,8 @@ const SEED_CARS = [
     power: "640 hp",
     color: "Satin Obsidian Black / Satin Aurum Wheels",
     interior: "Black Full Leather with Champagne Contrast Stitching",
-    location: "Mayfair Flagship Salon, London",
-    badge: "Collector Spec",
+    location: "Karachi Motors",
+    badge: "Special Spec",
     featured: true,
     image: "images/car-gt-coupe.jpg",
     gallery: [
@@ -96,7 +98,7 @@ const SEED_CARS = [
       "images/car-supercar.jpg",
     ],
     description:
-      "A stealthy satin obsidian specification elevated by satin Aurum gold forged wheels and bespoke champagne-stitched leather. Capable of blistering acceleration yet effortlessly composed as a daily grand tourer.",
+      "A sleek satin obsidian specification paired with satin Aurum gold forged wheels and champagne-stitched leather. It delivers thrilling acceleration while remaining comfortable for everyday driving.",
     highlights: [
       "Porsche Exclusive Manufaktur Package",
       "Satin Aurum Forged Center-Lock Wheels",
@@ -118,7 +120,7 @@ const SEED_CARS = [
     power: "621 hp",
     color: "Obsidian Black / Kalahari Gold Champagne",
     interior: "Macchiato Beige Exclusive Nappa Leather",
-    location: "Geneva Lakefront Gallery",
+    location: "Islamabad Motors",
     badge: "Executive",
     featured: false,
     image: "images/car-maybach.jpg",
@@ -129,12 +131,12 @@ const SEED_CARS = [
       "images/hero-car.jpg",
     ],
     description:
-      "Hand-masked two-tone paint in Obsidian Black and champagne Kalahari Gold sets this V12 S 680 apart. Rear executive first-class lounge seating, silver-plated champagne flutes, and active noise cancellation define serene travel.",
+      "Two-tone paint in Obsidian Black and champagne Kalahari Gold sets this V12 S 680 apart. Rear executive lounge seating, premium rear console, and active noise cancellation deliver quiet luxury travel.",
     highlights: [
-      "Hand-Applied Two-Tone Manufaktur Paint",
+      "Two-Tone Manufaktur Exterior Paint",
       "20-Inch Forged Monoblock Wheels",
       "Executive Rear First-Class Package",
-      "Refrigerated Rear Console & Champagne Flutes",
+      "Refrigerated Rear Console",
       "Burmester High-End 4D Surround Sound",
       "E-Active Body Control Suspension",
     ],
@@ -151,7 +153,7 @@ const SEED_CARS = [
     power: "577 hp",
     color: "Designo Selenite Grey Magno / Amber Gold",
     interior: "Black Nappa & Dinamica Microfiber",
-    location: "Mayfair Flagship Salon, London",
+    location: "Rawalpindi Motors",
     badge: "Track Spec",
     featured: false,
     image: "images/car-aston.jpg",
@@ -184,7 +186,7 @@ const SEED_CARS = [
     power: "740 hp",
     color: "Silica Pearl White / Exposed Gloss Carbon",
     interior: "Carbon Black Alcantara & Ivory Accents",
-    location: "Geneva Lakefront Gallery",
+    location: "Faisalabad Motors",
     badge: "Allocation",
     featured: false,
     image: "images/car-supercar.jpg",
@@ -195,7 +197,7 @@ const SEED_CARS = [
       "images/car-gt-coupe.jpg",
     ],
     description:
-      "Lightweight carbon-fiber architecture meets breathtaking twin-turbo V8 response. Specified in crisp Silica Pearl White over exposed gloss carbon aero elements, this delivery-mileage 750S is poised for private collection.",
+      "Lightweight carbon-fiber construction meets sharp twin-turbo V8 performance. Finished in Silica Pearl White over exposed gloss carbon aero elements, this low-mileage 750S is ready for inspection and test drive.",
     highlights: [
       "Carbon Fiber Monocage II Chassis",
       "Track Telemetry & Triple Camera System",
@@ -207,7 +209,7 @@ const SEED_CARS = [
   },
   {
     brand: "Aston Martin",
-    model: "DB12 Bespoke Coupe",
+    model: "DB12 Coupe",
     year: 2025,
     price: 268000,
     mileage: "310 mi",
@@ -217,7 +219,7 @@ const SEED_CARS = [
     power: "671 hp",
     color: "Jet Black Metallic / Satin Dark Trim",
     interior: "Obsidian Black Semi-Aniline Leather & Brushed Brass",
-    location: "Mayfair Flagship Salon, London",
+    location: "Lahore Motors",
     badge: "New Arrival",
     featured: false,
     image: "images/hero-car.jpg",
@@ -228,7 +230,7 @@ const SEED_CARS = [
       "images/showroom.jpg",
     ],
     description:
-      "Billed as the world's first super tourer, this bespoke DB12 pairs dramatic Jet Black bodywork with satin dark chrome trim and a handcrafted cockpit featuring subtle brushed champagne accents.",
+      "Built as a powerful super tourer, this DB12 pairs Jet Black bodywork with satin dark chrome trim and a handcrafted cockpit finished with subtle brushed champagne accents.",
     highlights: [
       "Bowers & Wilkins 1,170W Audio System",
       "Carbon Ceramic Braking Package",
@@ -248,10 +250,10 @@ const SEED_CARS = [
     shortTransmission: "Automatic",
     engine: "6.75L Twin-Turbocharged V12",
     power: "563 hp",
-    color: "Bespoke Burnished Bronze / Espresso",
+    color: "Burnished Bronze / Espresso",
     interior: "Creme Light Leather & Open-Pore Circassian Walnut",
-    location: "Geneva Lakefront Gallery",
-    badge: "Collector Spec",
+    location: "Rawalpindi Motors",
+    badge: "Special Spec",
     featured: false,
     image: "images/showroom.jpg",
     gallery: [
@@ -261,14 +263,14 @@ const SEED_CARS = [
       "images/hero-car.jpg",
     ],
     description:
-      "Commissioned in an extraordinarily rare Burnished Bronze finish, this Ghost Extended offers post-opulent simplicity with Planar Suspension, illuminated fascia, and extended rear legroom.",
+      "Finished in a rare Burnished Bronze exterior, this Ghost Extended offers effortless comfort with Planar Suspension, illuminated fascia, and generous rear legroom.",
     highlights: [
       "Illuminated Fascia & Grille",
-      "Serenity Rear Lounge Seating",
+      "Rear Lounge Seating",
       "Planar Suspension System",
       "Lambswool Floor Mats",
-      "Bespoke Rear Picnic Tables",
-      "Complete Rolls-Royce Service Dossier",
+      "Rear Fold-Out Picnic Tables",
+      "Complete Rolls-Royce Service History",
     ],
   },
   {
@@ -283,7 +285,7 @@ const SEED_CARS = [
     power: "771 hp",
     color: "Glacier Pearl White / Dark Bronze",
     interior: "Linen & Saddle Diamond-Quilted Hide",
-    location: "Mayfair Flagship Salon, London",
+    location: "Faisalabad Motors",
     badge: "Executive",
     featured: false,
     image: "images/car-continental.jpg",
@@ -316,7 +318,7 @@ const SEED_CARS = [
     power: "502 hp",
     color: "Satin Black / Satin Aurum Forged Wheels",
     interior: "Black Leather & Classic Pepita Inserts",
-    location: "Geneva Lakefront Gallery",
+    location: "Islamabad Motors",
     badge: "Enthusiast",
     featured: false,
     image: "images/car-gt-coupe.jpg",
@@ -327,7 +329,7 @@ const SEED_CARS = [
       "images/car-aston.jpg",
     ],
     description:
-      "A discreet wingless icon driven by Porsche's 9,000 rpm naturally aspirated flat-six. Specified in satin black over Aurum gold wheels with bespoke heritage interior accents.",
+      "A refined wingless icon driven by Porsche's 9,000 rpm naturally aspirated flat-six. Finished in satin black over Aurum gold wheels with classic heritage interior accents.",
     highlights: [
       "9,000 rpm Naturally Aspirated Flat-6",
       "Touring Exterior Package in Black",
@@ -349,7 +351,7 @@ const SEED_CARS = [
     power: "550 hp",
     color: "Obsidian Black Metallic / Dark Chrome",
     interior: "Crystal White & Silver Grey Exclusive Nappa",
-    location: "Mayfair Flagship Salon, London",
+    location: "Karachi Motors",
     badge: "Limited",
     featured: false,
     image: "images/car-phantom.jpg",
@@ -382,7 +384,7 @@ const SEED_CARS = [
     power: "563 hp",
     color: "Two-Tone Obsidian Black / Champagne Silver",
     interior: "Warm Ivory Hide & Smoked Eucalyptus",
-    location: "Geneva Lakefront Gallery",
+    location: "Lahore Motors",
     badge: "Flagship",
     featured: false,
     image: "images/car-maybach.jpg",
@@ -393,72 +395,225 @@ const SEED_CARS = [
       "images/hero-car.jpg",
     ],
     description:
-      "The undisputed pinnacle of automotive luxury, finished in a serene two-tone pairing of Obsidian Black and Champagne Silver with The Gallery glass dashboard and whisper-quiet acoustic insulation.",
+      "The pinnacle of luxury motoring, finished in a refined two-tone pairing of Obsidian Black and Champagne Silver with The Gallery glass dashboard and superior cabin quietness.",
     highlights: [
-      "Custom Commissioned Gallery Fascia",
-      "Bespoke Two-Tone Paint & Coachline",
+      "Custom Gallery Glass Fascia",
+      "Two-Tone Exterior Paint & Coachline",
       "Starlight Headliner with Shooting Stars",
       "Rear Privacy Curtains & Coolbox",
       "22-Inch Forged Disc Wheels",
-      "Delivery-Mileage Collector Example",
+      "Low-Mileage Flagship Example",
     ],
   },
 ];
 
 const SEED_CONTACTS = [
   {
-    name: "James Whitfield",
-    email: "james.whitfield@example.com",
-    phone: "+44 20 7946 0142",
+    name: "Bilal Ahmed",
+    email: "bilal.ahmed@example.com",
+    phone: "+92 321 554 1024",
     subject: "private-viewing",
     message:
-      "Good afternoon, I would like to arrange a private viewing of the 2025 Rolls-Royce Cullinan Black Badge at your Mayfair salon this Friday.",
+      "Good afternoon, I would like to arrange a dealership viewing and test drive of the 2025 Rolls-Royce Cullinan Black Badge at Karachi Motors this Friday.",
   },
   {
-    name: "Sophia Lindqvist",
-    email: "sophia.lindqvist@example.com",
-    phone: "+41 22 518 0940",
+    name: "Ayesha Khan",
+    email: "ayesha.khan@example.com",
+    phone: "+92 301 778 2310",
     subject: "vehicle-inquiry",
     message:
-      "Could you please share the full provenance dossier and service records for the 2024 Bentley Continental GT Speed?",
+      "Could you please share the full inspection report and service records for the 2024 Bentley Continental GT Speed at Lahore Motors?",
   },
   {
-    name: "Marcus Chen",
-    email: "marcus.chen@example.com",
-    phone: "+44 7700 900321",
+    name: "Usman Tariq",
+    email: "usman.tariq@example.com",
+    phone: "+92 333 901 4456",
     subject: "bespoke-sourcing",
     message:
-      "I am looking for a low-mileage Porsche 911 GT3 Touring or Turbo S finished in satin black with gold or bronze wheels. Please keep me informed.",
+      "I am looking for a low-mileage Porsche 911 GT3 Touring or Turbo S in satin black with gold or bronze wheels at Islamabad Motors. Please keep me informed.",
   },
   {
-    name: "Amira Al-Mansoor",
-    email: "amira.almansoor@example.com",
-    phone: "+971 4 555 0198",
+    name: "Hina Malik",
+    email: "hina.malik@example.com",
+    phone: "+92 345 667 8921",
     subject: "private-viewing",
     message:
-      "I will be visiting Geneva next week and would appreciate an appointment to inspect the Mercedes-Maybach S 680 Two-Tone Edition.",
+      "I will be visiting Bahria Town next week and would appreciate an appointment at Rawalpindi Motors to inspect the Mercedes-AMG GT R Gold Edition.",
   },
   {
-    name: "Olivier Moreau",
-    email: "olivier.moreau@example.com",
-    phone: "+33 1 42 68 55 12",
+    name: "Hamza Siddiqui",
+    email: "hamza.siddiqui@example.com",
+    phone: "+92 312 443 7809",
     subject: "general",
     message:
-      "Do you offer enclosed climate-controlled delivery to Paris for the McLaren 750S Carbon Coupe? Thank you in advance.",
+      "Do you offer home delivery across Faisalabad from your D-Ground dealership for the McLaren 750S Carbon Coupe? Thank you.",
   },
 ];
 
+const SEED_CUSTOMER = {
+  profileKey: "default-customer",
+  fullName: "Ahmed Raza",
+  email: "ahmed.raza@example.com",
+  phone: "+92 300 412 8890",
+  address: "House 18, Street 9, DHA Phase 5, Karachi, Pakistan",
+  preferredDealership: "Karachi Motors",
+  membershipTier: "Valued Customer",
+  memberSince: "2024",
+  notes: "Prefers morning test-drive appointments and dealership visits.",
+};
+
+function buildSeedBookings(cars, customer) {
+  const findCar = (keyword) =>
+    cars.find((car) => `${car.brand} ${car.model}`.toLowerCase().includes(keyword.toLowerCase())) ||
+    cars[0];
+
+  const templates = [
+    {
+      keyword: "Cullinan",
+      date: "2027-01-08",
+      time: "10:30 AM",
+      status: "Approved",
+      notes: "Requested a brief walkthrough before the Karachi Motors test drive.",
+    },
+    {
+      keyword: "Continental GT",
+      date: "2027-01-14",
+      time: "02:00 PM",
+      status: "Pending",
+      notes: "Interested in comparing cabin trim and comfort features at Lahore Motors.",
+    },
+    {
+      keyword: "911 Turbo S",
+      date: "2027-01-19",
+      time: "11:00 AM",
+      status: "Pending",
+      notes: "Would like to inspect the ceramic brake spec and gold wheels.",
+    },
+    {
+      keyword: "S 680",
+      date: "2026-12-10",
+      time: "03:30 PM",
+      status: "Completed",
+      notes: "Executive sedan test drive completed at Islamabad Motors.",
+    },
+    {
+      keyword: "750S",
+      date: "2026-11-28",
+      time: "01:00 PM",
+      status: "Completed",
+      notes: "Morning test drive completed with dealership staff at Faisalabad Motors.",
+    },
+    {
+      keyword: "DB12",
+      date: "2026-12-03",
+      time: "04:00 PM",
+      status: "Cancelled",
+      notes: "Rescheduled due to travel plans.",
+    },
+  ];
+
+  return templates
+    .map((item) => {
+      const car = findCar(item.keyword);
+      if (!car) return null;
+      return {
+        car: car._id,
+        dealership: car.location || customer.preferredDealership,
+        customerName: customer.fullName,
+        customerEmail: customer.email,
+        customerPhone: customer.phone,
+        date: item.date,
+        time: item.time,
+        status: item.status,
+        notes: item.notes,
+      };
+    })
+    .filter(Boolean);
+}
+
 async function seedDatabase() {
+  const dashboardOnly = process.argv.includes("--dashboard-only");
+
   try {
     await connectDB();
-    await Car.deleteMany({});
-    await Contact.deleteMany({});
 
-    const insertedCars = await Car.insertMany(SEED_CARS);
-    const insertedContacts = await Contact.insertMany(SEED_CONTACTS);
+    let cars = [];
+    if (dashboardOnly) {
+      cars = await Car.find({}).sort({ featured: -1, createdAt: 1 });
+      if (cars.length === 0) {
+        throw new Error(
+          "No vehicles found in database. Run `npm run seed` first to insert missing cars."
+        );
+      }
+    } else {
+      let insertedCarsCount = 0;
+      for (const carData of SEED_CARS) {
+        const existing = await Car.findOne({
+          brand: carData.brand,
+          model: carData.model,
+          year: carData.year,
+        });
+        if (!existing) {
+          await Car.create(carData);
+          insertedCarsCount += 1;
+        }
+      }
+      cars = await Car.find({}).sort({ featured: -1, createdAt: 1 });
 
-    console.log(`Seeded ${insertedCars.length} luxury cars successfully.`);
-    console.log(`Seeded ${insertedContacts.length} contact inquiries successfully.`);
+      let insertedContactsCount = 0;
+      for (const contactData of SEED_CONTACTS) {
+        const existing = await Contact.findOne({
+          email: contactData.email.toLowerCase(),
+          subject: contactData.subject,
+        });
+        if (!existing) {
+          await Contact.create(contactData);
+          insertedContactsCount += 1;
+        }
+      }
+
+      console.log(
+        `Cars: inserted ${insertedCarsCount} new record(s), preserved ${cars.length - insertedCarsCount} existing.`
+      );
+      console.log(
+        `Contacts: inserted ${insertedContactsCount} new record(s) (existing records untouched).`
+      );
+    }
+
+    // Insert default customer only if missing (never overwrite existing profile)
+    let customer = await Customer.findOne({ profileKey: SEED_CUSTOMER.profileKey });
+    if (!customer) {
+      customer = await Customer.create(SEED_CUSTOMER);
+      console.log(`Customer: created default profile (${customer.fullName}).`);
+    } else {
+      console.log(
+        `Customer: existing profile (${customer.fullName}) already present — left untouched.`
+      );
+    }
+
+    // Insert only missing demo bookings (never delete or overwrite existing bookings)
+    const bookingDocs = buildSeedBookings(cars, customer);
+    let insertedBookingsCount = 0;
+    let skippedBookingsCount = 0;
+
+    for (const doc of bookingDocs) {
+      const existing = await Booking.findOne({
+        car: doc.car,
+        customerEmail: doc.customerEmail.toLowerCase(),
+        date: doc.date,
+        time: doc.time,
+      });
+      if (!existing) {
+        await Booking.create(doc);
+        insertedBookingsCount += 1;
+      } else {
+        skippedBookingsCount += 1;
+      }
+    }
+
+    console.log(
+      `Bookings: inserted ${insertedBookingsCount} new record(s), skipped ${skippedBookingsCount} existing.`
+    );
   } catch (error) {
     console.error("Seed failed:", error.message);
     process.exitCode = 1;

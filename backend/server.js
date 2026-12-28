@@ -4,6 +4,9 @@ import cors from "cors";
 import { connectDB } from "./config/db.js";
 import carRoutes from "./routes/carRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
+import bookingRoutes from "./routes/bookingRoutes.js";
+import customerRoutes from "./routes/customerRoutes.js";
+import { getAllCustomers } from "./controllers/customerController.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
 // Load environment variables from backend/.env
@@ -41,6 +44,9 @@ app.get("/api/health", (_req, res) => {
 
 app.use("/api/cars", carRoutes);
 app.use("/api/contacts", contactRoutes);
+app.use("/api/bookings", bookingRoutes);
+app.use("/api/customer", customerRoutes);
+app.get("/api/customers", getAllCustomers);
 
 // -------------------- Error Handling --------------------
 app.use(notFound);

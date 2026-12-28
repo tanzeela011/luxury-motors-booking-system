@@ -62,7 +62,7 @@ function populateVehicleDetails(car, api) {
   document.title = `${fullName} — Luxury Motors`;
 
   setText("detailBreadcrumb", car.model);
-  setText("detailBrandBanner", `${car.brand} · Flagship Salon`);
+  setText("detailBrandBanner", `${car.brand} · ${car.location || "Luxury Motors Dealership"}`);
   setText("detailTitleBanner", car.model);
   setText("detailDescription", car.description);
 

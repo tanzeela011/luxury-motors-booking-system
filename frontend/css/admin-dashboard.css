@@ -1,0 +1,822 @@
+/* ==========================================================================
+   LUXURY MOTORS — Admin Dashboard Stylesheet
+   Extends css/dashboard.css (sapphire navy, crisp white, subtle gold)
+   without modifying any Customer Dashboard or website styles.
+   ========================================================================== */
+
+/* Sidebar demo notice */
+.admin-demo-note {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 0.75rem;
+  margin-bottom: 0.35rem;
+  border-radius: var(--radius-sm);
+  background: rgba(200, 169, 110, 0.12);
+  border: 1px solid rgba(200, 169, 110, 0.28);
+  color: var(--gold-light);
+  font-size: 0.71rem;
+  line-height: 1.35;
+}
+
+.admin-demo-note svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+.intro-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+
+/* 5-Card Admin KPI Grid */
+.admin-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.05rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Booking Statistics Bars */
+.stats-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.stat-bar__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.42rem;
+  font-size: 0.84rem;
+}
+
+.stat-bar__label {
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.stat-bar__value {
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.stat-bar__track {
+  height: 9px;
+  border-radius: 999px;
+  background: var(--navy-50);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.stat-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.45s var(--ease);
+}
+
+.stat-bar__fill--pending {
+  background: linear-gradient(90deg, #d6b267, #b98d35);
+}
+
+.stat-bar__fill--approved {
+  background: linear-gradient(90deg, #2b5fae, #1b4382);
+}
+
+.stat-bar__fill--completed {
+  background: linear-gradient(90deg, #2b8a5f, #1e6344);
+}
+
+.stat-bar__fill--cancelled {
+  background: linear-gradient(90deg, #c65353, #983232);
+}
+
+.stats-total-box {
+  margin-top: 0.35rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.stats-total-box strong {
+  color: var(--navy-900);
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1.35rem;
+}
+
+/* Filter Bar Variants */
+.admin-filter-bar--4 {
+  grid-template-columns: 1.4fr 1fr 0.9fr 1fr auto;
+}
+
+.admin-filter-bar--3 {
+  grid-template-columns: 1fr 1.2fr 1.2fr;
+}
+
+.admin-filter-bar--2 {
+  grid-template-columns: 1.6fr 1fr;
+}
+
+/* Bookings Toolbar */
+.bookings-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.15rem;
+}
+
+.bookings-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+
+.booking-search {
+  width: 240px;
+}
+
+.booking-sort {
+  width: 155px;
+}
+
+/* Manage Bookings Table — crisp column separation & zero clipping at 1280px+ */
+.bookings-table {
+  table-layout: fixed;
+  min-width: 880px;
+}
+
+.bookings-table th,
+.bookings-table td {
+  padding: 0.9rem 0.78rem;
+  vertical-align: middle;
+}
+
+.bookings-table th:first-child,
+.bookings-table td:first-child {
+  padding-left: 1.15rem;
+}
+
+.bookings-table th:last-child,
+.bookings-table td:last-child {
+  padding-right: 1.15rem;
+}
+
+.bookings-table .col-customer {
+  width: 18%;
+}
+
+.bookings-table .col-vehicle {
+  width: 24%;
+  border-right: 1px solid #eef1f6;
+  padding-right: 0.95rem;
+}
+
+.bookings-table .col-dealership {
+  width: 19%;
+  padding-left: 1.05rem;
+}
+
+.bookings-table .col-schedule {
+  width: 13%;
+  white-space: nowrap;
+}
+
+.bookings-table .col-status {
+  width: 11%;
+}
+
+.bookings-table .col-actions {
+  width: 15%;
+}
+
+.bookings-table .table-vehicle {
+  gap: 0.65rem;
+}
+
+.bookings-table .table-vehicle__img,
+.bookings-table .table-vehicle__placeholder {
+  width: 58px;
+  height: 40px;
+}
+
+.table-primary-text {
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+
+.table-ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.table-vehicle__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.table-vehicle__info .table-vehicle__brand,
+.table-vehicle__info .table-vehicle__name {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.table-vehicle__placeholder {
+  width: 72px;
+  height: 48px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: var(--navy-50);
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.table-vehicle__placeholder svg {
+  width: 22px;
+  height: 22px;
+}
+
+.dealership-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  color: var(--navy-900);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.dealership-cell__icon {
+  width: 15px;
+  height: 15px;
+  margin-top: 0.14rem;
+  flex-shrink: 0;
+  color: var(--gold-deep);
+}
+
+.dealership-cell__name {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.booking-note {
+  margin-top: 0.35rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  background: var(--navy-50);
+  border-left: 2px solid var(--border-strong);
+  font-size: 0.72rem;
+  line-height: 1.35;
+  color: var(--text-secondary);
+  overflow-wrap: break-word;
+}
+
+.booking-note__label {
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.table-date {
+  font-weight: 500;
+  color: var(--navy-900);
+  white-space: nowrap;
+}
+
+.table-time {
+  white-space: nowrap;
+}
+
+.bookings-table .row-actions {
+  gap: 0.38rem;
+}
+
+.bookings-table .row-actions .btn--sm {
+  padding: 0.42rem 0.72rem;
+  font-size: 0.75rem;
+}
+
+/* Availability Pills & Action Stacks */
+.avail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.avail-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.avail-badge--true {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-text);
+  border-color: var(--status-completed-border);
+}
+
+.avail-badge--false {
+  background: var(--status-cancelled-bg);
+  color: var(--status-cancelled-text);
+  border-color: var(--status-cancelled-border);
+}
+
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  flex-wrap: wrap;
+}
+
+.btn--approve {
+  background: #e7f4ee;
+  color: #19593b;
+  border-color: #b4dcc6;
+}
+
+.btn--approve:hover {
+  background: #1f6b48;
+  color: #ffffff;
+  border-color: #1f6b48;
+}
+
+.btn--complete {
+  background: #e8f0fc;
+  color: #1c478a;
+  border-color: #bfd2f1;
+}
+
+.btn--complete:hover {
+  background: #1c478a;
+  color: #ffffff;
+  border-color: #1c478a;
+}
+
+.price-cell {
+  font-weight: 600;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--navy-900);
+  white-space: nowrap;
+}
+
+/* Car Modal Extended Size & Image Preview */
+.modal--xl {
+  max-width: 720px;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+
+.car-image-preview-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem;
+  border-radius: var(--radius-md);
+  background: var(--navy-50);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.car-image-preview {
+  width: 132px;
+  height: 82px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--navy-100);
+  flex-shrink: 0;
+}
+
+.toggle-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.toggle-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.toggle-check input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--navy-800);
+  cursor: pointer;
+}
+
+/* Customer Info Cell */
+.customer-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.72rem;
+}
+
+.mini-stats-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.mini-pill {
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--navy-50);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.mini-pill--pending {
+  background: var(--status-pending-bg);
+  color: var(--status-pending-text);
+  border-color: var(--status-pending-border);
+}
+
+.mini-pill--approved {
+  background: var(--status-approved-bg);
+  color: var(--status-approved-text);
+  border-color: var(--status-approved-border);
+}
+
+.mini-pill--completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed-text);
+  border-color: var(--status-completed-border);
+}
+
+/* Dealerships View */
+.dealership-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+.dealership-card {
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-xs);
+}
+
+.dealership-card__header {
+  padding: 1.25rem 1.45rem;
+  background: linear-gradient(125deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(200, 169, 110, 0.25);
+}
+
+.dealership-card__eyebrow {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.dealership-card__name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.dealership-metrics {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dealership-metric {
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(200, 169, 110, 0.22);
+  text-align: right;
+}
+
+.dealership-metric__val {
+  font-family: var(--font-serif);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--gold-light);
+}
+
+.dealership-metric__lbl {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(232, 238, 248, 0.78);
+}
+
+.dealership-vehicles-grid {
+  padding: 1.25rem 1.45rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.dealership-car-tile {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: #fafbfd;
+}
+
+.dealership-car-tile__img {
+  width: 72px;
+  height: 50px;
+  border-radius: 5px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--navy-100);
+}
+
+.dealership-car-tile__info {
+  min-width: 0;
+  flex: 1;
+}
+
+.dealership-car-tile__brand {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+
+.dealership-car-tile__model {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dealership-car-tile__meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+}
+
+/* Schedules View */
+.schedule-legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.legend-dot--available {
+  background: #2f9968;
+}
+
+.legend-dot--pending {
+  background: #d3a649;
+}
+
+.legend-dot--approved {
+  background: #285cb0;
+}
+
+.schedule-salon-block {
+  margin-bottom: 1.4rem;
+}
+
+.schedule-salon-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.schedule-salon-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.slot-card {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 0.95rem 1rem;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.slot-card--available {
+  border-left: 3px solid #2f9968;
+  background: #f9fcfa;
+}
+
+.slot-card--pending {
+  border-left: 3px solid #d3a649;
+  background: #fffcf4;
+}
+
+.slot-card--approved {
+  border-left: 3px solid #285cb0;
+  background: #f5f8fe;
+}
+
+.slot-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.slot-card__time {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.slot-card__car {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-800);
+}
+
+.slot-card__meta {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.slot-card__actions {
+  margin-top: 0.35rem;
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+/* Customer Modal Summary Strip */
+.customer-dossier-meta {
+  display: grid;
+  grid-template-columns: 1.5fr 0.95fr 1.25fr;
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: var(--navy-50);
+  border: 1px solid var(--border);
+}
+
+.customer-dossier-meta dt {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.customer-dossier-meta dd {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  margin-top: 0.12rem;
+  overflow-wrap: anywhere;
+}
+
+/* Responsive Overrides */
+@media (max-width: 1280px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dealership-vehicles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1080px) {
+  .admin-filter-bar--4 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .admin-filter-bar--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .admin-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .slots-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dealership-vehicles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .customer-dossier-meta {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-kpi-grid,
+  .admin-filter-bar--4,
+  .admin-filter-bar--3,
+  .admin-filter-bar--2,
+  .slots-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-search,
+  .booking-sort,
+  .bookings-toolbar__right {
+    width: 100%;
+  }
+
+  .segmented-tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .dealership-metric {
+    text-align: left;
+  }
+}

@@ -148,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const result = await api.submitContact(payload);
       showFeedback(
         result?.message ||
-          `Thank you, ${payload.name}. Your inquiry has been saved and our concierge will contact you shortly.`,
+          `Thank you, ${payload.name}. Your inquiry has been saved and our dealership staff will contact you shortly.`,
         "success"
       );
       form.reset();

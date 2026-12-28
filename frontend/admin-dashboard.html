@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard — Luxury Motors</title>
+    <meta
+      name="description"
+      content="Luxury Motors admin dashboard — manage cars, test-drive bookings, customers, dealerships, and appointment schedules."
+    />
+
+    <!-- Editorial Typography (matches Luxury Motors identity) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%230b1830'/%3E%3Cpolygon points='18,4 31,11.5 31,24.5 18,32 5,24.5 5,11.5' fill='none' stroke='%23c8a96e' stroke-width='1.8'/%3E%3Cpath d='M12 23V13l6 7 6-7v10' fill='none' stroke='%23c8a96e' stroke-width='1.8'/%3E%3C/svg%3E" />
+    <!-- Reuse Sapphire base theme from Customer Dashboard + Admin-only extensions -->
+    <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/admin-dashboard.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#adminMain">Skip to admin content</a>
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+    <div class="dashboard-shell">
+      <!-- ==================== SIDEBAR NAVIGATION ==================== -->
+      <aside class="sidebar" id="adminSidebar" aria-label="Admin Dashboard Navigation">
+        <div class="sidebar__brand-wrap">
+          <a href="index.html" class="brand" aria-label="Luxury Motors Home">
+            <span class="brand__mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.35">
+                <polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" />
+                <path d="M11 24V12l7 8 7-8v12" />
+              </svg>
+            </span>
+            <span class="brand__text">
+              <span class="brand__name">Luxury Motors</span>
+              <span class="brand__sub">Admin Console</span>
+            </span>
+          </a>
+          <button
+            type="button"
+            class="sidebar__close"
+            id="sidebarCloseBtn"
+            aria-label="Close navigation menu"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar__nav">
+          <div class="sidebar__group-label">Administration</div>
+
+          <button type="button" class="nav-item is-active" data-view="overview" aria-current="page">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <rect x="3" y="3" width="7" height="7" rx="1.2" />
+              <rect x="14" y="3" width="7" height="7" rx="1.2" />
+              <rect x="3" y="14" width="7" height="7" rx="1.2" />
+              <rect x="14" y="14" width="7" height="7" rx="1.2" />
+            </svg>
+            <span>Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="cars">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+              <circle cx="7.5" cy="17" r="2.2" />
+              <circle cx="16.5" cy="17" r="2.2" />
+              <path d="M9.7 17h4.6M4 12h16" />
+            </svg>
+            <span>Manage Cars</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="bookings">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <rect x="3" y="5" width="18" height="16" rx="1.5" />
+              <path d="M16 3v4M8 3v4M3 10h18" />
+              <path d="M8 14h3M8 17.5h6" />
+            </svg>
+            <span>Manage Bookings</span>
+            <span class="nav-item__badge" id="sidebarPendingBadge" hidden>0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="customers">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Manage Customers</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="dealerships">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M3 21h18M5 21V7l7-4 7 4v14" />
+              <path d="M9 21v-4h6v4M9 10h.01M15 10h.01M9 14h.01M15 14h.01" />
+            </svg>
+            <span>Manage Dealerships</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="schedules">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+            <span>Manage Schedules</span>
+          </button>
+        </nav>
+
+        <div class="sidebar__footer">
+          <div class="admin-demo-note" role="note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 9v4M12 17h.01" />
+              <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            </svg>
+            <span>Demo mode &middot; No authentication enabled</span>
+          </div>
+
+          <a href="dashboard.html" class="sidebar__link">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4.5 20a7.5 7.5 0 0 1 15 0" />
+            </svg>
+            <span>Customer Portal</span>
+          </a>
+
+          <a href="index.html" class="sidebar__link">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M19 12H5M11 6l-6 6 6 6" />
+            </svg>
+            <span>Back to Website</span>
+          </a>
+        </div>
+      </aside>
+
+      <!-- ==================== MAIN CONTENT AREA ==================== -->
+      <div class="dashboard-main-wrap">
+        <header class="topbar">
+          <div class="topbar__left">
+            <button
+              type="button"
+              class="topbar__menu-btn"
+              id="sidebarToggleBtn"
+              aria-label="Open navigation menu"
+              aria-expanded="false"
+              aria-controls="adminSidebar"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M3 6h18M3 12h18M3 18h18" />
+              </svg>
+            </button>
+            <div>
+              <p class="topbar__eyebrow" id="topbarEyebrow">Executive Operations</p>
+              <h1 class="topbar__title" id="topbarTitle">Admin Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar__right">
+            <button
+              type="button"
+              class="btn btn--ghost btn--sm"
+              id="refreshAllBtn"
+              title="Refresh all admin data"
+              aria-label="Refresh data"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <path d="M21 3v6h-6" />
+              </svg>
+              <span class="hide-xs">Refresh</span>
+            </button>
+
+            <button
+              type="button"
+              class="btn btn--gold btn--sm"
+              id="topbarAddCarBtn"
+              aria-label="Add Vehicle"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85">
+                <path d="M12 5v14M5 12h14" />
+              </svg>
+              <span class="hide-xs">Add Vehicle</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="toast-container" aria-live="polite" aria-atomic="true" id="toastContainer"></div>
+
+        <main class="dashboard-content" id="adminMain">
+          <!-- Global Error Banner -->
+          <div class="banner banner--error" id="globalErrorBanner" role="alert" hidden>
+            <div class="banner__body">
+              <strong id="globalErrorTitle">Connection Issue</strong>
+              <p id="globalErrorMessage">Unable to load admin data from the server.</p>
+            </div>
+            <button type="button" class="btn btn--outline-navy btn--sm" id="globalRetryBtn">
+              Try Again
+            </button>
+          </div>
+
+          <!-- ========== VIEW 1: DASHBOARD OVERVIEW ========== -->
+          <section class="view-section is-active" id="view-overview" aria-labelledby="adminHeroHeading">
+            <div class="welcome-card">
+              <div class="welcome-card__content">
+                <span class="welcome-card__eyebrow">
+                  <span class="eyebrow-dot" aria-hidden="true"></span>
+                  Luxury Motors Operations Suite
+                </span>
+                <h2 class="welcome-card__title" id="adminHeroHeading">
+                  Dealership Management <em>Center</em>
+                </h2>
+                <p class="welcome-card__subtitle">
+                  Manage car availability, approve or schedule test-drive bookings, review customer
+                  profiles, and monitor dealership activity across Pakistan.
+                </p>
+                <div class="welcome-card__actions">
+                  <button type="button" class="btn btn--gold" data-nav-shortcut="bookings">
+                    Review Pending Requests
+                  </button>
+                  <button type="button" class="btn btn--outline-light" data-nav-shortcut="cars">
+                    Manage Inventory
+                  </button>
+                </div>
+              </div>
+              <div class="welcome-card__meta">
+                <div class="meta-pill">
+                  <span class="meta-pill__label">Portfolio Value</span>
+                  <span class="meta-pill__value" id="heroPortfolioValue">—</span>
+                </div>
+                <div class="meta-pill">
+                  <span class="meta-pill__label">Active Dealerships</span>
+                  <span class="meta-pill__value" id="heroDealershipCount">—</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5 KPI Cards -->
+            <div class="admin-kpi-grid" aria-label="Operations metrics">
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Total Vehicles</span>
+                  <span class="kpi-card__icon kpi-card__icon--navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M5 17H3v-5l2-5h14l2 5v5h-2" />
+                      <circle cx="7.5" cy="17" r="2.2" />
+                      <circle cx="16.5" cy="17" r="2.2" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__value" id="kpiTotalVehicles">—</div>
+                <div class="kpi-card__hint" id="kpiAvailableHint">Across all dealerships</div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Total Bookings</span>
+                  <span class="kpi-card__icon kpi-card__icon--sapphire" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <rect x="3" y="5" width="18" height="16" rx="1.5" />
+                      <path d="M16 3v4M8 3v4M3 10h18" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__value" id="kpiTotalBookings">—</div>
+                <div class="kpi-card__hint">All appointments recorded</div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Pending Bookings</span>
+                  <span class="kpi-card__icon kpi-card__icon--gold" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <circle cx="12" cy="12" r="9" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__value" id="kpiPendingBookings">—</div>
+                <div class="kpi-card__hint">Awaiting approval</div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Approved Bookings</span>
+                  <span class="kpi-card__icon kpi-card__icon--emerald" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                      <path d="M22 4L12 14.01l-3-3" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__value" id="kpiApprovedBookings">—</div>
+                <div class="kpi-card__hint">Confirmed upcoming drives</div>
+              </article>
+
+              <article class="kpi-card">
+                <div class="kpi-card__top">
+                  <span class="kpi-card__label">Total Customers</span>
+                  <span class="kpi-card__icon kpi-card__icon--navy" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                    </svg>
+                  </span>
+                </div>
+                <div class="kpi-card__value" id="kpiTotalCustomers">—</div>
+                <div class="kpi-card__hint">Unique customer records</div>
+              </article>
+            </div>
+
+            <!-- Overview Split: Recent Booking Requests + Booking Statistics -->
+            <div class="overview-grid">
+              <div class="surface-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-header__title">Recent Booking Requests</h3>
+                    <p class="card-header__sub">Latest test-drive activity with quick actions</p>
+                  </div>
+                  <button type="button" class="btn btn--link" data-nav-shortcut="bookings">
+                    Manage all
+                  </button>
+                </div>
+                <div id="overviewRecentBookings">
+                  <div class="state-box">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Loading recent bookings...</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="surface-card">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-header__title">Booking Statistics</h3>
+                    <p class="card-header__sub">Distribution across appointment statuses</p>
+                  </div>
+                </div>
+                <div id="bookingStatsContainer" class="stats-bars">
+                  <div class="state-box">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p>Calculating statistics...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 2: MANAGE CARS ========== -->
+          <section class="view-section" id="view-cars" aria-labelledby="manageCarsHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageCarsHeading">Manage Vehicles</h2>
+                <p class="section-intro__sub">
+                  Add, edit, toggle availability, or remove automobiles directly in MongoDB.
+                </p>
+              </div>
+              <div class="intro-actions">
+                <span class="result-pill"><strong id="carsTableCount">0</strong> vehicles</span>
+                <button type="button" class="btn btn--gold btn--sm" id="addCarSectionBtn">
+                  + Add New Vehicle
+                </button>
+              </div>
+            </div>
+
+            <form class="filter-bar admin-filter-bar--4" id="adminCarsFilterForm">
+              <div class="field">
+                <label class="field__label" for="carSearchInput">Search Vehicle</label>
+                <input
+                  type="search"
+                  id="carSearchInput"
+                  class="field__input"
+                  placeholder="Brand, model, or year..."
+                />
+              </div>
+              <div class="field">
+                <label class="field__label" for="carBrandFilter">Brand</label>
+                <select id="carBrandFilter" class="field__select">
+                  <option value="all">All Brands</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="carAvailabilityFilter">Availability</label>
+                <select id="carAvailabilityFilter" class="field__select">
+                  <option value="all">All Statuses</option>
+                  <option value="true">Available</option>
+                  <option value="false">Unavailable</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="carSortSelect">Sort By</label>
+                <select id="carSortSelect" class="field__select">
+                  <option value="featured">Featured First</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="newest">Newest Year</option>
+                </select>
+              </div>
+              <div class="filter-bar__actions">
+                <button type="reset" class="btn btn--outline-navy btn--sm">Reset</button>
+              </div>
+            </form>
+
+            <div class="surface-card surface-card--flush">
+              <div id="adminCarsContainer">
+                <div class="state-box">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading inventory...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 3: MANAGE BOOKINGS ========== -->
+          <section class="view-section" id="view-bookings" aria-labelledby="manageBookingsHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageBookingsHeading">Manage Bookings</h2>
+                <p class="section-intro__sub">
+                  Approve pending requests, reject or cancel appointments, and mark completed test drives.
+                  Conflicting vehicle or dealership slots are automatically blocked.
+                </p>
+              </div>
+              <span class="result-pill"><strong id="bookingsTableCount">0</strong> bookings</span>
+            </div>
+
+            <div class="bookings-toolbar">
+              <div class="segmented-tabs" role="tablist" aria-label="Filter bookings by status">
+                <button type="button" class="segmented-tab is-active" role="tab" aria-selected="true" data-booking-status="all">All</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-booking-status="Pending">Pending</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-booking-status="Approved">Approved</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-booking-status="Completed">Completed</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-booking-status="Cancelled">Cancelled</button>
+              </div>
+
+              <div class="bookings-toolbar__right">
+                <input
+                  type="search"
+                  id="bookingSearchInput"
+                  class="field__input booking-search"
+                  placeholder="Search customer, vehicle, dealership..."
+                  aria-label="Search bookings"
+                />
+                <select id="bookingSortSelect" class="field__select booking-sort" aria-label="Sort bookings">
+                  <option value="newest">Newest First</option>
+                  <option value="date-asc">Date: Soonest</option>
+                  <option value="date-desc">Date: Latest</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="surface-card surface-card--flush">
+              <div id="adminBookingsContainer">
+                <div class="state-box">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading bookings...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 4: MANAGE CUSTOMERS (READ-ONLY) ========== -->
+          <section class="view-section" id="view-customers" aria-labelledby="manageCustomersHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageCustomersHeading">Manage Customers</h2>
+                <p class="section-intro__sub">
+                  Read-only deduplicated directory aggregated from existing Customer and Booking records.
+                </p>
+              </div>
+              <span class="result-pill"><strong id="customersTableCount">0</strong> customers</span>
+            </div>
+
+            <div class="filter-bar admin-filter-bar--2">
+              <div class="field">
+                <label class="field__label" for="customerSearchInput">Search Customer</label>
+                <input
+                  type="search"
+                  id="customerSearchInput"
+                  class="field__input"
+                  placeholder="Search by name, email, phone, or preferred dealership..."
+                />
+              </div>
+              <div class="field">
+                <label class="field__label" for="customerSortSelect">Sort By</label>
+                <select id="customerSortSelect" class="field__select">
+                  <option value="bookings-desc">Most Bookings</option>
+                  <option value="name-asc">Name: A to Z</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="surface-card surface-card--flush">
+              <div id="adminCustomersContainer">
+                <div class="state-box">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading customers...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 5: MANAGE DEALERSHIPS ========== -->
+          <section class="view-section" id="view-dealerships" aria-labelledby="manageDealershipsHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageDealershipsHeading">Manage Dealerships</h2>
+                <p class="section-intro__sub">
+                  Dealership locations organized dynamically from existing car location and booking data.
+                </p>
+              </div>
+              <span class="result-pill"><strong id="dealershipCountPill">0</strong> dealerships</span>
+            </div>
+
+            <div id="adminDealershipsContainer" class="dealership-list">
+              <div class="state-box">
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Organizing dealerships...</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== VIEW 6: MANAGE SCHEDULES ========== -->
+          <section class="view-section" id="view-schedules" aria-labelledby="manageSchedulesHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageSchedulesHeading">Manage Schedules</h2>
+                <p class="section-intro__sub">
+                  Inspect occupied and available appointment slots by date and dealership. Double bookings are prevented server-side.
+                </p>
+              </div>
+              <div class="schedule-legend">
+                <span class="legend-item"><span class="legend-dot legend-dot--available"></span> Available</span>
+                <span class="legend-item"><span class="legend-dot legend-dot--pending"></span> Pending</span>
+                <span class="legend-item"><span class="legend-dot legend-dot--approved"></span> Approved</span>
+              </div>
+            </div>
+
+            <div class="filter-bar admin-filter-bar--3">
+              <div class="field">
+                <label class="field__label" for="scheduleDateInput">Select Date</label>
+                <input type="date" id="scheduleDateInput" class="field__input" />
+              </div>
+              <div class="field">
+                <label class="field__label" for="scheduleDealershipFilter">Dealership</label>
+                <select id="scheduleDealershipFilter" class="field__select">
+                  <option value="all">All Dealerships</option>
+                </select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="scheduleQuickDateSelect">Jump to Booked Date</label>
+                <select id="scheduleQuickDateSelect" class="field__select">
+                  <option value="">Choose a scheduled date...</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="adminScheduleContainer">
+              <div class="state-box">
+                <span class="spinner" aria-hidden="true"></span>
+                <p>Loading schedule matrix...</p>
+              </div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ==================== ADD / EDIT VEHICLE MODAL ==================== -->
+    <div
+      class="modal-backdrop"
+      id="carModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="carModalTitle"
+      hidden
+    >
+      <div class="modal modal--xl">
+        <div class="modal__header">
+          <div>
+            <p class="modal__eyebrow">Inventory Management</p>
+            <h2 class="modal__title" id="carModalTitle">Add New Vehicle</h2>
+          </div>
+          <button type="button" class="modal__close" id="carModalCloseBtn" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="banner" id="carModalAlert" role="alert" hidden></div>
+
+        <form id="adminCarForm" class="form-grid" novalidate>
+          <input type="hidden" id="adminCarId" />
+
+          <div class="field">
+            <label class="field__label" for="adminCarBrand">Brand *</label>
+            <input type="text" id="adminCarBrand" class="field__input" list="brandSuggestions" required placeholder="e.g. Rolls-Royce" />
+            <datalist id="brandSuggestions">
+              <option value="Rolls-Royce"></option>
+              <option value="Bentley"></option>
+              <option value="Porsche"></option>
+              <option value="Mercedes-Maybach"></option>
+              <option value="Mercedes-AMG"></option>
+              <option value="McLaren"></option>
+              <option value="Aston Martin"></option>
+              <option value="Ferrari"></option>
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarModel">Model *</label>
+            <input type="text" id="adminCarModel" class="field__input" required placeholder="e.g. Spectre" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarYear">Year *</label>
+            <input type="number" id="adminCarYear" class="field__input" min="1950" max="2030" required placeholder="2025" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarPrice">Price (USD) *</label>
+            <input type="number" id="adminCarPrice" class="field__input" min="1" step="1" required placeholder="350000" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarMileage">Mileage</label>
+            <input type="text" id="adminCarMileage" class="field__input" placeholder="e.g. 420 mi" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarTransmission">Transmission</label>
+            <input type="text" id="adminCarTransmission" class="field__input" placeholder="e.g. 8-Speed Automatic" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarEngine">Engine</label>
+            <input type="text" id="adminCarEngine" class="field__input" placeholder="e.g. 6.75L Twin-Turbo V12" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarPower">Power</label>
+            <input type="text" id="adminCarPower" class="field__input" placeholder="e.g. 591 hp" />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarLocation">Dealership Location</label>
+            <input type="text" id="adminCarLocation" class="field__input" list="dealershipSuggestions" placeholder="Karachi Motors" />
+            <datalist id="dealershipSuggestions">
+              <option value="Karachi Motors"></option>
+              <option value="Lahore Motors"></option>
+              <option value="Islamabad Motors"></option>
+              <option value="Rawalpindi Motors"></option>
+              <option value="Faisalabad Motors"></option>
+            </datalist>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarBadge">Badge Label</label>
+            <input type="text" id="adminCarBadge" class="field__input" placeholder="Available, Featured, New Arrival..." />
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarImagePreset">Preset Showroom Image</label>
+            <select id="adminCarImagePreset" class="field__select">
+              <option value="">Custom path / URL below</option>
+              <option value="images/hero-car.jpg">Grand Tourer Hero</option>
+              <option value="images/car-phantom.jpg">Rolls-Royce Cullinan</option>
+              <option value="images/car-continental.jpg">Bentley Continental</option>
+              <option value="images/car-gt-coupe.jpg">Porsche 911 Turbo S</option>
+              <option value="images/car-maybach.jpg">Mercedes-Maybach S 680</option>
+              <option value="images/car-aston.jpg">Mercedes-AMG GT R</option>
+              <option value="images/car-supercar.jpg">McLaren 750S</option>
+              <option value="images/showroom.jpg">Flagship Showroom</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="adminCarImage">Image Path or URL</label>
+            <input type="text" id="adminCarImage" class="field__input" placeholder="images/hero-car.jpg" />
+          </div>
+
+          <div class="field field--full">
+            <div class="car-image-preview-row">
+              <img id="adminCarImagePreview" src="images/hero-car.jpg" alt="Vehicle preview" class="car-image-preview" />
+              <div class="toggle-group">
+                <label class="toggle-check">
+                  <input type="checkbox" id="adminCarAvailable" checked />
+                  <span>Available for viewing &amp; test drives</span>
+                </label>
+                <label class="toggle-check">
+                  <input type="checkbox" id="adminCarFeatured" />
+                  <span>Feature on homepage showcase</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <div class="field field--full">
+            <label class="field__label" for="adminCarDescription">Description</label>
+            <textarea id="adminCarDescription" class="field__textarea" rows="3" placeholder="Vehicle specification summary..."></textarea>
+          </div>
+
+          <div class="modal__actions field--full">
+            <button type="button" class="btn btn--outline-navy" id="carModalCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn--gold" id="carModalSaveBtn">Save Vehicle</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ==================== CONFIRMATION MODAL (DELETE / BOOKING ACTION) ==================== -->
+    <div
+      class="modal-backdrop"
+      id="confirmModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="confirmModalTitle"
+      hidden
+    >
+      <div class="modal modal--sm">
+        <div class="modal__header">
+          <div>
+            <p class="modal__eyebrow" id="confirmModalEyebrow">Confirmation</p>
+            <h2 class="modal__title" id="confirmModalTitle">Confirm Action</h2>
+          </div>
+        </div>
+        <p class="modal__text" id="confirmModalText">Are you sure you want to proceed?</p>
+        <div class="modal__actions">
+          <button type="button" class="btn btn--outline-navy" id="confirmModalCancelBtn">Cancel</button>
+          <button type="button" class="btn btn--navy" id="confirmModalOkBtn">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CUSTOMER BOOKING HISTORY MODAL ==================== -->
+    <div
+      class="modal-backdrop"
+      id="customerHistoryModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="customerHistoryTitle"
+      hidden
+    >
+      <div class="modal modal--xl">
+        <div class="modal__header">
+          <div>
+            <p class="modal__eyebrow">Customer Profile (Read-Only)</p>
+            <h2 class="modal__title" id="customerHistoryTitle">Customer Booking History</h2>
+          </div>
+          <button type="button" class="modal__close" id="customerHistoryCloseBtn" aria-label="Close modal">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M18 6L6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="customerHistoryBody"></div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+  </body>
+</html>

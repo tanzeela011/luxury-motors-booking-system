@@ -31,9 +31,9 @@ async function renderFeaturedCars(api) {
     if (cars.length === 0) {
       container.innerHTML = `
         <div class="empty-state">
-          <h3 class="heading-md">Showroom Collection Coming Soon</h3>
-          <p class="lead">Add vehicles from the Manage Cars console to display them here.</p>
-          <a href="manage-cars.html" class="btn btn--gold">Manage Cars</a>
+          <h3 class="heading-md">Car Collection Coming Soon</h3>
+          <p class="lead">Please check back shortly or contact our dealership for upcoming arrivals.</p>
+          <a href="contact.html" class="btn btn--gold">Contact Dealership</a>
         </div>
       `;
       return;
@@ -98,8 +98,8 @@ async function initCarsCatalog(api) {
       if (cars.length === 0) {
         grid.innerHTML = `
           <div class="empty-state">
-            <h3 class="heading-md">No Automobiles Match Your Selection</h3>
-            <p class="lead">Try clearing your search term or selecting a different marque.</p>
+            <h3 class="heading-md">No Cars Match Your Selection</h3>
+            <p class="lead">Try clearing your search term or selecting a different brand.</p>
             <button type="button" class="btn btn--outline-dark" id="emptyResetBtn">
               Reset Filters
             </button>
@@ -166,7 +166,7 @@ function populateBrandOptions(selectEl, cars) {
     a.localeCompare(b)
   );
 
-  selectEl.innerHTML = `<option value="all">All Marques</option>`;
+  selectEl.innerHTML = `<option value="all">All Brands</option>`;
   brands.forEach((brand) => {
     const option = document.createElement("option");
     option.value = brand;

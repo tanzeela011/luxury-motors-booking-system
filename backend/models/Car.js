@@ -8,7 +8,7 @@ const carSchema = new mongoose.Schema(
   {
     brand: {
       type: String,
-      required: [true, "Car brand (marque) is required"],
+      required: [true, "Car brand is required"],
       trim: true,
     },
     model: {
@@ -45,7 +45,7 @@ const carSchema = new mongoose.Schema(
     engine: {
       type: String,
       trim: true,
-      default: "Bespoke Powertrain",
+      default: "Standard Powertrain",
     },
     power: {
       type: String,
@@ -55,7 +55,7 @@ const carSchema = new mongoose.Schema(
     color: {
       type: String,
       trim: true,
-      default: "Bespoke Specification",
+      default: "Factory Specification",
     },
     interior: {
       type: String,
@@ -65,7 +65,7 @@ const carSchema = new mongoose.Schema(
     location: {
       type: String,
       trim: true,
-      default: "Mayfair Flagship Salon, London",
+      default: "Karachi Motors",
     },
     badge: {
       type: String,
@@ -75,6 +75,10 @@ const carSchema = new mongoose.Schema(
     featured: {
       type: Boolean,
       default: false,
+    },
+    available: {
+      type: Boolean,
+      default: true,
     },
     image: {
       type: String,
@@ -89,14 +93,14 @@ const carSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default:
-        "A curated luxury automobile presented by Luxury Motors with verified provenance.",
+        "A quality luxury car presented by Luxury Motors with verified service history.",
     },
     highlights: {
       type: [String],
       default: [
-        "200-Point Provenance Inspection",
-        "Full Factory Documentation Dossier",
-        "Enclosed Global Delivery Available",
+        "200-Point Vehicle Inspection",
+        "Complete Factory Documentation",
+        "Nationwide Delivery Available",
       ],
     },
   },

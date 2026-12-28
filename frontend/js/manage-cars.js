@@ -71,7 +71,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let isValid = true;
 
     if (!fields.brand.value.trim()) {
-      setFieldError(fields.brand, "Please select a marque.");
+      setFieldError(fields.brand, "Please select a brand.");
       isValid = false;
     }
 
