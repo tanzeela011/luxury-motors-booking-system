@@ -7,7 +7,12 @@
 
 (function () {
   // Override via `window.LUXURY_MOTORS_API_URL` if deploying to another host.
-  const BASE_URL = window.LUXURY_MOTORS_API_URL || "http://localhost:5000/api";
+  // The backend serves these pages, so /api works. Separate local static servers
+  // (Live Server, Vite, serve) or opening the file directly use port 5000.
+  const isStandalone =
+    window.location.protocol === "file:" || ["3000", "5173", "5500"].includes(window.location.port);
+  const BASE_URL =
+    window.LUXURY_MOTORS_API_URL || (isStandalone ? "http://localhost:5000/api" : "/api");
 
   /**
    * Ensures every vehicle object exposes a consistent `id` property
