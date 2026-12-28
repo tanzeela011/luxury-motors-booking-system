@@ -841,7 +841,7 @@ document.addEventListener("DOMContentLoaded", () => {
                       </div>`
                 }
                 <div class="table-vehicle__info">
-                  <div class="table-vehicle__brand">${esc(hasCar ? car.brand || "Luxury Motors" : "Deleted Listing")}</div>
+                  <div class="table-vehicle__brand">${esc(hasCar ? car.brand || "Luxury Car Motors Booking System" : "Deleted Listing")}</div>
                   <div class="table-vehicle__name">${esc(hasCar ? car.model || "Vehicle" : "Removed Vehicle")}</div>
                 </div>
               </div>
@@ -1196,7 +1196,7 @@ document.addEventListener("DOMContentLoaded", () => {
           <article class="dealership-card">
             <header class="dealership-card__header">
               <div>
-                <p class="dealership-card__eyebrow">Luxury Motors Dealership</p>
+                <p class="dealership-card__eyebrow">Luxury Car Motors Booking System Dealership</p>
                 <h3 class="dealership-card__name">${esc(name)}</h3>
               </div>
               <div class="dealership-metrics">

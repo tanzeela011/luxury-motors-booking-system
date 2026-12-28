@@ -93,7 +93,7 @@ const carSchema = new mongoose.Schema(
       type: String,
       trim: true,
       default:
-        "A quality luxury car presented by Luxury Motors with verified service history.",
+        "A quality luxury car presented by Luxury Car Motors Booking System with verified service history.",
     },
     highlights: {
       type: [String],

@@ -37,7 +37,7 @@ app.use((req, _res, next) => {
 app.get("/api/health", (_req, res) => {
   res.status(200).json({
     success: true,
-    message: "Luxury Motors API is running",
+    message: "Luxury Car Motors Booking System API is running",
     timestamp: new Date().toISOString(),
   });
 });

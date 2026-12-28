@@ -26,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (inquiredCar) {
     if (fields.subject) fields.subject.value = "vehicle-inquiry";
     if (fields.message && !fields.message.value.trim()) {
-      fields.message.value = `Hello Luxury Motors, I would like to request more details regarding the ${inquiredCar}.`;
+      fields.message.value = `Hello Luxury Car Motors Booking System, I would like to request more details regarding the ${inquiredCar}.`;
     }
   }
 
