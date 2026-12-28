@@ -1952,3 +1952,13 @@ button:disabled {
 .portal-card .btn {
   margin-top: auto;
 }
+
+/* Long site name: let it wrap instead of clipping */
+.brand { flex-shrink: 1; min-width: 0; }
+.brand__text { min-width: 0; }
+.brand__name { line-height: 1.25; }
+
+@media (max-width: 1200px) {
+  .brand__name { font-size: 0.95rem; letter-spacing: 0.1em; }
+  .brand__sub { letter-spacing: 0.2em; }
+}

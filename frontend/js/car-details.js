@@ -59,10 +59,10 @@ async function loadVehiclePage(api, mainImage) {
 
 function populateVehicleDetails(car, api) {
   const fullName = `${car.brand} ${car.model}`;
-  document.title = `${fullName} — Luxury Motors`;
+  document.title = `${fullName} — Luxury Car Motors Booking System`;
 
   setText("detailBreadcrumb", car.model);
-  setText("detailBrandBanner", `${car.brand} · ${car.location || "Luxury Motors Dealership"}`);
+  setText("detailBrandBanner", `${car.brand} · ${car.location || "Luxury Car Motors Booking System Dealership"}`);
   setText("detailTitleBanner", car.model);
   setText("detailDescription", car.description);
 

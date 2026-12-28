@@ -38,7 +38,7 @@
       response = await fetch(`${BASE_URL}${endpoint}`, config);
     } catch (_networkError) {
       const error = new Error(
-        `Unable to reach the Luxury Motors server (${BASE_URL}). Please ensure the backend is running.`
+        `Unable to reach the Luxury Car Motors Booking System server (${BASE_URL}). Please ensure the backend is running.`
       );
       error.status = 0;
       throw error;

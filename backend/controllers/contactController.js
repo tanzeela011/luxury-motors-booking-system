@@ -19,7 +19,7 @@ export async function createContact(req, res, next) {
 
     res.status(201).json({
       success: true,
-      message: "Thank you for contacting Luxury Motors. Your inquiry has been received.",
+      message: "Thank you for contacting Luxury Car Motors Booking System. Your inquiry has been received.",
       data: inquiry,
     });
   } catch (error) {

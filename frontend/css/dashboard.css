@@ -1834,3 +1834,6 @@ a {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Long site name: wrap inside the sidebar */
+[class*="sidebar"] .brand__name { font-size: 0.9rem; letter-spacing: 0.08em; white-space: normal; }

@@ -313,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   class="table-vehicle__img"
                 />
                 <div>
-                  <div class="table-vehicle__brand">${api.escapeHtml(car.brand || "Luxury Motors")}</div>
+                  <div class="table-vehicle__brand">${api.escapeHtml(car.brand || "Luxury Car Motors Booking System")}</div>
                   <div class="table-vehicle__name">${api.escapeHtml(car.model || "Vehicle")}</div>
                 </div>
               </div>
@@ -682,7 +682,7 @@ document.addEventListener("DOMContentLoaded", () => {
                   class="table-vehicle__img"
                 />
                 <div>
-                  <div class="table-vehicle__brand">${esc(car.brand || "Luxury Motors")}</div>
+                  <div class="table-vehicle__brand">${esc(car.brand || "Luxury Car Motors Booking System")}</div>
                   ${
                     carLink
                       ? `<a href="${carLink}" class="table-vehicle__name">${esc(car.model || "Vehicle")}</a>`
