@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Reviews &amp; Ratings — Luxury Motors</title>
+    <meta
+      name="description"
+      content="Read verified customer reviews, star ratings, and showroom photos for Rolls-Royce, Bentley, Porsche, Maybach, AMG, and McLaren vehicles at Luxury Motors."
+    />
+
+    <!-- Editorial Typography (matches existing Luxury Motors website) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Skip to main content</a>
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="site-header">
+      <div class="container navbar">
+        <a href="index.html" class="brand" aria-label="Luxury Motors Home">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+              <polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" />
+              <path d="M11 24V12l7 8 7-8v12" />
+            </svg>
+          </span>
+          <span class="brand__text">
+            <span class="brand__name">Luxury Motors</span>
+            <span class="brand__sub">Karachi &middot; Lahore &middot; Islamabad</span>
+          </span>
+        </a>
+
+        <nav class="nav-menu" id="primaryNav" aria-label="Primary Navigation">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="cars.html" class="nav-link">Our Cars</a>
+          <a href="car-details.html" class="nav-link">Car Details</a>
+          <a href="reviews.html" class="nav-link">Reviews</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="#writeReviewSection" class="btn btn--outline-gold btn--sm">Write Review</a>
+          <button
+            type="button"
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="primaryNav"
+          >
+            <span class="nav-toggle__line"></span>
+            <span class="nav-toggle__line"></span>
+            <span class="nav-toggle__line"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT ==================== -->
+    <main id="mainContent">
+      <!-- Page Banner -->
+      <section class="page-banner">
+        <div class="container page-banner__inner">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span class="breadcrumb__sep" aria-hidden="true">/</span>
+            <span>Reviews</span>
+          </nav>
+          <span class="eyebrow">Verified Voices</span>
+          <h1 class="heading-xl page-banner__title">Customer Reviews &amp; Ratings</h1>
+          <p class="lead">
+            Authentic impressions and showroom car photos shared by Luxury Motors owners and
+            test-drive guests across Karachi, Lahore, Islamabad, Rawalpindi, and Faisalabad.
+          </p>
+        </div>
+      </section>
+
+      <!-- Rating Summary & Review Listing -->
+      <section class="section section--ivory" id="reviewsCatalogSection">
+        <div class="container">
+          <!-- Overall Summary Panel -->
+          <div class="review-summary" id="overallReviewSummary" aria-label="Overall rating summary">
+            <div class="review-summary__score">
+              <span class="eyebrow" style="margin-bottom: 0.25rem;">Average Rating</span>
+              <div class="review-summary__number" id="summaryAvgScore">
+                &mdash;<span> / 5</span>
+              </div>
+              <div class="lm-stars lm-stars--lg" id="summaryAvgStars" aria-label="Average star rating"></div>
+              <p class="review-summary__meta">
+                Based on <strong id="summaryTotalCount">0</strong> customer reviews
+              </p>
+            </div>
+
+            <div class="rating-bars" id="summaryRatingBars" aria-label="Rating breakdown by stars">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="review-summary__cta">
+              <p class="review-summary__verified">
+                <strong id="summaryVerifiedCount">0</strong> verified test-drive &amp; owner reviews
+              </p>
+              <a href="#writeReviewSection" class="btn btn--gold btn--block">Write a Review</a>
+              <a href="cars.html" class="btn btn--outline-dark btn--block btn--sm">Browse Collection</a>
+            </div>
+          </div>
+
+          <!-- Filter & Sort Toolbar -->
+          <form class="reviews-toolbar" id="reviewsFilterForm" aria-label="Filter customer reviews">
+            <div class="field">
+              <label class="field__label" for="reviewSearchInput">Search Reviews</label>
+              <input
+                type="search"
+                id="reviewSearchInput"
+                class="field__input"
+                placeholder="Search model, reviewer, keyword..."
+              />
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="reviewCarFilter">Vehicle</label>
+              <select id="reviewCarFilter" class="field__select">
+                <option value="all">All Vehicles</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="reviewRatingFilter">Star Rating</label>
+              <select id="reviewRatingFilter" class="field__select">
+                <option value="all">All Ratings</option>
+                <option value="5">5 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="2">2 Stars</option>
+                <option value="1">1 Star</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="reviewSortSelect">Sort By</label>
+              <select id="reviewSortSelect" class="field__select">
+                <option value="newest">Newest First</option>
+                <option value="helpful">Most Helpful</option>
+                <option value="highest">Highest Rated</option>
+                <option value="lowest">Lowest Rated</option>
+                <option value="oldest">Oldest First</option>
+              </select>
+            </div>
+
+            <button type="reset" class="btn btn--outline-dark">Reset</button>
+          </form>
+
+          <div class="toolbar__meta">
+            <p>Showing <strong id="reviewsResultCount">0</strong> customer reviews</p>
+            <p>Click any car photo to enlarge &middot; Click star bars to filter by rating.</p>
+          </div>
+
+          <!-- Reviews Grid -->
+          <div class="reviews-grid" id="reviewsGrid">
+            <div class="loading-state" role="status" aria-live="polite">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Loading customer reviews...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Write a Review Section -->
+      <section class="section section--white" id="writeReviewSection">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Share Your Experience</span>
+              <h2 class="heading-lg">Write a Customer Review</h2>
+            </div>
+            <p class="lead">
+              Select the vehicle you viewed or drove, choose a star rating, and share a photo of
+              the car with future Luxury Motors clients.
+            </p>
+          </div>
+
+          <div class="review-form-layout">
+            <!-- Live Car Image Preview -->
+            <aside class="review-car-preview" aria-label="Selected vehicle preview">
+              <div class="review-car-preview__media">
+                <img
+                  id="reviewPreviewImg"
+                  src="images/hero-car.jpg"
+                  alt="Selected vehicle preview"
+                />
+              </div>
+              <div class="review-car-preview__body">
+                <div class="review-car-preview__eyebrow" id="reviewPreviewBrand">Select a Vehicle</div>
+                <h3 class="review-car-preview__title" id="reviewPreviewModel">
+                  Luxury Motors Collection
+                </h3>
+                <p class="review-car-preview__meta" id="reviewPreviewMeta">
+                  Choose a vehicle in the form to attach its showroom image automatically.
+                </p>
+                <p class="review-car-preview__tip">
+                  Your review is published with the selected vehicle photo. You can also choose a
+                  preset showroom angle or paste a custom car image URL.
+                </p>
+              </div>
+            </aside>
+
+            <!-- Submission Form -->
+            <div class="review-form-panel">
+              <div class="alert" id="reviewFormAlert" role="status" aria-live="polite"></div>
+
+              <form id="reviewForm" class="form-grid" novalidate>
+                <div class="field field--full">
+                  <label class="field__label" for="reviewCarSelect">Select Vehicle *</label>
+                  <select id="reviewCarSelect" class="field__select" required>
+                    <option value="">Choose a vehicle...</option>
+                  </select>
+                </div>
+
+                <div class="field field--full">
+                  <span class="field__label" id="reviewRatingLabel">Your Rating *</span>
+                  <div
+                    class="star-picker"
+                    id="reviewStarPicker"
+                    role="radiogroup"
+                    aria-labelledby="reviewRatingLabel"
+                  ></div>
+                  <input type="hidden" id="reviewRatingValue" value="5" />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reviewName">Your Name *</label>
+                  <input
+                    type="text"
+                    id="reviewName"
+                    class="field__input"
+                    required
+                    placeholder="e.g. Bilal Ahmed"
+                  />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reviewEmail">Email (Optional)</label>
+                  <input
+                    type="email"
+                    id="reviewEmail"
+                    class="field__input"
+                    placeholder="Used to verify completed test drives"
+                  />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reviewDealership">Dealership Visited</label>
+                  <select id="reviewDealership" class="field__select">
+                    <option value="">Auto-fill from vehicle location</option>
+                    <option value="Karachi Motors">Karachi Motors</option>
+                    <option value="Lahore Motors">Lahore Motors</option>
+                    <option value="Islamabad Motors">Islamabad Motors</option>
+                    <option value="Rawalpindi Motors">Rawalpindi Motors</option>
+                    <option value="Faisalabad Motors">Faisalabad Motors</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="reviewImagePreset">Car Photo Preset</label>
+                  <select id="reviewImagePreset" class="field__select">
+                    <option value="">Use selected vehicle's default photo</option>
+                    <option value="images/car-phantom.jpg">Rolls-Royce Cullinan</option>
+                    <option value="images/car-continental.jpg">Bentley Continental</option>
+                    <option value="images/car-gt-coupe.jpg">Porsche 911 Turbo S</option>
+                    <option value="images/car-maybach.jpg">Mercedes-Maybach S 680</option>
+                    <option value="images/car-aston.jpg">Mercedes-AMG GT R</option>
+                    <option value="images/car-supercar.jpg">McLaren 750S</option>
+                    <option value="images/hero-car.jpg">Showroom Grand Tourer</option>
+                    <option value="images/showroom.jpg">Flagship Showroom</option>
+                  </select>
+                </div>
+
+                <div class="field field--full">
+                  <label class="field__label" for="reviewCarImageUrl">
+                    Custom Car Image Path or URL (Optional)
+                  </label>
+                  <input
+                    type="text"
+                    id="reviewCarImageUrl"
+                    class="field__input"
+                    placeholder="Leave blank to use vehicle photo, or enter https://... / images/..."
+                  />
+                </div>
+
+                <div class="field field--full">
+                  <label class="field__label" for="reviewTitle">Review Headline *</label>
+                  <input
+                    type="text"
+                    id="reviewTitle"
+                    class="field__input"
+                    required
+                    maxlength="100"
+                    placeholder="e.g. Effortless V12 comfort and immaculate presentation"
+                  />
+                </div>
+
+                <div class="field field--full">
+                  <label class="field__label" for="reviewComment">Your Review *</label>
+                  <textarea
+                    id="reviewComment"
+                    class="field__textarea"
+                    rows="4"
+                    required
+                    maxlength="1000"
+                    placeholder="Share your thoughts on performance, interior quality, and dealership service..."
+                  ></textarea>
+                </div>
+
+                <div class="field field--full" style="display: flex; justify-content: flex-end; gap: 0.75rem;">
+                  <button type="reset" class="btn btn--outline-dark">Clear Form</button>
+                  <button type="submit" class="btn btn--gold" id="reviewSubmitBtn">
+                    Publish Review
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Car Image Lightbox -->
+    <div
+      class="lm-lightbox"
+      id="reviewLightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Enlarged car review image"
+      hidden
+    >
+      <div class="lm-lightbox__inner">
+        <button
+          type="button"
+          class="lm-lightbox__close"
+          id="reviewLightboxClose"
+          aria-label="Close image preview"
+        >
+          &times;
+        </button>
+        <img id="reviewLightboxImg" src="images/hero-car.jpg" alt="" class="lm-lightbox__img" />
+        <p id="reviewLightboxCaption" class="lm-lightbox__caption"></p>
+      </div>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a href="index.html" class="brand">
+              <span class="brand__mark" aria-hidden="true">
+                <svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <polygon points="18,2 33,10.5 33,25.5 18,34 3,25.5 3,10.5" />
+                  <path d="M11 24V12l7 8 7-8v12" />
+                </svg>
+              </span>
+              <span class="brand__text">
+                <span class="brand__name">Luxury Motors</span>
+                <span class="brand__sub">Karachi &middot; Lahore &middot; Islamabad</span>
+              </span>
+            </a>
+            <p class="footer-brand__desc">
+              A trusted luxury car dealership network across Pakistan offering curated sedans,
+              SUVs, grand tourers, and test-drive bookings.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="cars.html">Our Cars</a></li>
+              <li><a href="car-details.html">Car Details</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
+              <li><a href="contact.html">Contact</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Brands</h3>
+            <ul class="footer-links">
+              <li><a href="cars.html">Rolls-Royce</a></li>
+              <li><a href="cars.html">Bentley</a></li>
+              <li><a href="cars.html">Mercedes-Maybach</a></li>
+              <li><a href="cars.html">Porsche</a></li>
+              <li><a href="cars.html">McLaren</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Dealership Contact</h3>
+            <div class="footer-contact">
+              <p>Karachi Motors &middot; Block 4, Clifton<br />Karachi, Pakistan</p>
+              <p><a href="tel:+922135834910">+92 21 3583 4910</a></p>
+              <p><a href="mailto:info@luxurymotors.pk">info@luxurymotors.pk</a></p>
+              <p>Mon &ndash; Sat: 10:00 AM &ndash; 8:00 PM</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span id="currentYear">2026</span> Luxury Motors. All rights reserved.</p>
+          <div class="footer-bottom__links">
+            <a href="dashboard.html">Customer Portal</a>
+            <a href="admin-dashboard.html">Admin Portal</a>
+            <a href="contact.html">Dealership Visits</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reviews.js"></script>
+  </body>
+</html>

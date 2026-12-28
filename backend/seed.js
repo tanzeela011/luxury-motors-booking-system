@@ -5,6 +5,7 @@ import Car from "./models/Car.js";
 import Contact from "./models/Contact.js";
 import Booking from "./models/Booking.js";
 import Customer from "./models/Customer.js";
+import Review from "./models/Review.js";
 
 dotenv.config();
 
@@ -531,14 +532,152 @@ function buildSeedBookings(cars, customer) {
     .filter(Boolean);
 }
 
+function buildSeedReviews(cars) {
+  const findCar = (keyword) =>
+    cars.find((car) => `${car.brand} ${car.model}`.toLowerCase().includes(keyword.toLowerCase())) ||
+    cars[0];
+
+  const templates = [
+    {
+      keyword: "Cullinan",
+      customerName: "Zainab Qureshi",
+      customerEmail: "zainab.qureshi@example.com",
+      rating: 5,
+      title: "Unmatched presence and effortless V12 refinement",
+      comment:
+        "From the private viewing at Karachi Motors to the morning delivery, every detail exceeded expectations. The Starlight Headliner and whisper-quiet cabin make city drives remarkably serene.",
+      verifiedPurchase: true,
+      helpfulCount: 14,
+      status: "Approved",
+    },
+    {
+      keyword: "Continental GT",
+      customerName: "Faisal Mahmood",
+      customerEmail: "faisal.mahmood@example.com",
+      rating: 5,
+      title: "A true grand tourer with impeccable specification",
+      comment:
+        "The Glacier Pearl finish paired with satin bronze wheels looks even more striking in person. Lahore Motors had full inspection records ready and arranged a relaxed test drive.",
+      verifiedPurchase: true,
+      helpfulCount: 9,
+      status: "Approved",
+    },
+    {
+      keyword: "911 Turbo S",
+      customerName: "Saad Akram",
+      customerEmail: "saad.akram@example.com",
+      rating: 5,
+      title: "Razor-sharp performance wrapped in understated elegance",
+      comment:
+        "The satin black bodywork with Aurum gold wheels is an extraordinary spec. Acceleration is astonishing yet the front axle lift and cabin comfort make it effortless every day.",
+      verifiedPurchase: true,
+      helpfulCount: 11,
+      status: "Approved",
+    },
+    {
+      keyword: "S 680",
+      customerName: "Ahmed Raza",
+      customerEmail: "ahmed.raza@example.com",
+      rating: 5,
+      title: "First-class executive comfort for every journey",
+      comment:
+        "Completed my test drive at Islamabad Motors and was genuinely impressed by the two-tone finish and rear lounge seats. Smooth, composed, and immaculately prepared.",
+      verifiedPurchase: true,
+      helpfulCount: 7,
+      status: "Approved",
+    },
+    {
+      keyword: "750S",
+      customerName: "Kamran Hayat",
+      customerEmail: "kamran.hayat@example.com",
+      rating: 4,
+      title: "Exhilarating drive and crisp showroom handover",
+      comment:
+        "Carbon-fiber construction gives the 750S incredible balance and steering feel. Delivery paperwork at Faisalabad Motors was transparent and swift. Road clearance requires care on steep ramps.",
+      verifiedPurchase: true,
+      helpfulCount: 6,
+      status: "Approved",
+    },
+    {
+      keyword: "GT R Gold",
+      customerName: "Nadia Farooq",
+      customerEmail: "nadia.farooq@example.com",
+      rating: 5,
+      title: "Handcrafted V8 character and rare matte finish",
+      comment:
+        "Seeing the Selenite Grey Magno paint with subtle amber-gold accents inside Rawalpindi Motors sealed the decision immediately. Documentation and warranty details were spotless.",
+      verifiedPurchase: false,
+      helpfulCount: 5,
+      status: "Approved",
+    },
+    {
+      keyword: "DB12",
+      customerName: "Omar Sheikh",
+      customerEmail: "omar.sheikh@example.com",
+      rating: 4,
+      title: "Refined British super tourer with timeless proportions",
+      comment:
+        "The interior leatherwork and Bowers & Wilkins audio are sublime. Booking a viewing slot online took less than a minute and the staff were knowledgeable without being pushy.",
+      verifiedPurchase: false,
+      helpfulCount: 4,
+      status: "Approved",
+    },
+    {
+      keyword: "Phantom",
+      customerName: "Mariam Javed",
+      customerEmail: "mariam.javed@example.com",
+      rating: 5,
+      title: "The pinnacle of quiet luxury motoring",
+      comment:
+        "Two-tone Obsidian Black and Champagne Silver suits the Phantom effortlessly. Every appointment detail was handled with warmth and professionalism at Lahore Motors.",
+      verifiedPurchase: true,
+      helpfulCount: 8,
+      status: "Approved",
+    },
+    {
+      keyword: "Ghost",
+      customerName: "Tariq Mansoor",
+      customerEmail: "tariq.mansoor@example.com",
+      rating: 4,
+      title: "Thoughtful consultation and spotless condition",
+      comment:
+        "Inspected the Ghost Extended recently. The burnished bronze paintwork and illuminated fascia stand out nicely. Would love to see even more weekend appointment slots.",
+      verifiedPurchase: false,
+      helpfulCount: 2,
+      status: "Pending",
+    },
+  ];
+
+  return templates
+    .map((item) => {
+      const car = findCar(item.keyword);
+      if (!car) return null;
+      return {
+        car: car._id,
+        customerName: item.customerName,
+        customerEmail: item.customerEmail,
+        rating: item.rating,
+        title: item.title,
+        comment: item.comment,
+        dealership: car.location || "Karachi Motors",
+        carImage: car.image || "images/hero-car.jpg",
+        verifiedPurchase: item.verifiedPurchase,
+        helpfulCount: item.helpfulCount,
+        status: item.status,
+      };
+    })
+    .filter(Boolean);
+}
+
 async function seedDatabase() {
   const dashboardOnly = process.argv.includes("--dashboard-only");
+  const reviewsOnly = process.argv.includes("--reviews-only");
 
   try {
     await connectDB();
 
     let cars = [];
-    if (dashboardOnly) {
+    if (dashboardOnly || reviewsOnly) {
       cars = await Car.find({}).sort({ featured: -1, createdAt: 1 });
       if (cars.length === 0) {
         throw new Error(
@@ -580,40 +719,67 @@ async function seedDatabase() {
       );
     }
 
-    // Insert default customer only if missing (never overwrite existing profile)
-    let customer = await Customer.findOne({ profileKey: SEED_CUSTOMER.profileKey });
-    if (!customer) {
-      customer = await Customer.create(SEED_CUSTOMER);
-      console.log(`Customer: created default profile (${customer.fullName}).`);
-    } else {
+    if (!reviewsOnly) {
+      // Insert default customer only if missing (never overwrite existing profile)
+      let customer = await Customer.findOne({ profileKey: SEED_CUSTOMER.profileKey });
+      if (!customer) {
+        customer = await Customer.create(SEED_CUSTOMER);
+        console.log(`Customer: created default profile (${customer.fullName}).`);
+      } else {
+        console.log(
+          `Customer: existing profile (${customer.fullName}) already present — left untouched.`
+        );
+      }
+
+      // Insert only missing demo bookings (never delete or overwrite existing bookings)
+      const bookingDocs = buildSeedBookings(cars, customer);
+      let insertedBookingsCount = 0;
+      let skippedBookingsCount = 0;
+
+      for (const doc of bookingDocs) {
+        const existing = await Booking.findOne({
+          car: doc.car,
+          customerEmail: doc.customerEmail.toLowerCase(),
+          date: doc.date,
+          time: doc.time,
+        });
+        if (!existing) {
+          await Booking.create(doc);
+          insertedBookingsCount += 1;
+        } else {
+          skippedBookingsCount += 1;
+        }
+      }
+
       console.log(
-        `Customer: existing profile (${customer.fullName}) already present — left untouched.`
+        `Bookings: inserted ${insertedBookingsCount} new record(s), skipped ${skippedBookingsCount} existing.`
       );
     }
 
-    // Insert only missing demo bookings (never delete or overwrite existing bookings)
-    const bookingDocs = buildSeedBookings(cars, customer);
-    let insertedBookingsCount = 0;
-    let skippedBookingsCount = 0;
+    // Insert only missing demo reviews (never delete or overwrite existing reviews)
+    if (!dashboardOnly) {
+      const reviewDocs = buildSeedReviews(cars);
+      let insertedReviewsCount = 0;
+      let skippedReviewsCount = 0;
 
-    for (const doc of bookingDocs) {
-      const existing = await Booking.findOne({
-        car: doc.car,
-        customerEmail: doc.customerEmail.toLowerCase(),
-        date: doc.date,
-        time: doc.time,
-      });
-      if (!existing) {
-        await Booking.create(doc);
-        insertedBookingsCount += 1;
-      } else {
-        skippedBookingsCount += 1;
+      for (const doc of reviewDocs) {
+        const existing = await Review.findOne({
+          car: doc.car,
+          customerEmail: doc.customerEmail.toLowerCase(),
+          title: doc.title,
+        });
+        if (!existing) {
+          await Review.create(doc);
+          insertedReviewsCount += 1;
+        } else {
+          skippedReviewsCount += 1;
+        }
       }
-    }
 
-    console.log(
-      `Bookings: inserted ${insertedBookingsCount} new record(s), skipped ${skippedBookingsCount} existing.`
-    );
+      console.log(
+        `Reviews: inserted ${insertedReviewsCount} new record(s), skipped ${skippedReviewsCount} existing.`
+      );
+    }
   } catch (error) {
     console.error("Seed failed:", error.message);
     process.exitCode = 1;

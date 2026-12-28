@@ -19,6 +19,7 @@
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%230b1830'/%3E%3Cpolygon points='18,4 31,11.5 31,24.5 18,32 5,24.5 5,11.5' fill='none' stroke='%23c8a96e' stroke-width='1.8'/%3E%3Cpath d='M12 23V13l6 7 6-7v10' fill='none' stroke='%23c8a96e' stroke-width='1.8'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="css/dashboard.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
   </head>
   <body>
     <a class="skip-link" href="#dashboardMain">Skip to dashboard content</a>
@@ -94,6 +95,13 @@
               <path d="M12 7v5l3 2" />
             </svg>
             <span>Booking History</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reviews">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+            </svg>
+            <span>Reviews &amp; Ratings</span>
           </button>
 
           <button type="button" class="nav-item" data-view="profile">
@@ -470,6 +478,95 @@
             </div>
           </section>
 
+          <!-- ========== VIEW: CUSTOMER REVIEWS ========== -->
+          <section class="view-section" id="view-reviews" aria-labelledby="dashReviewsHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="dashReviewsHeading">Customer Reviews &amp; Ratings</h2>
+                <p class="section-intro__sub">
+                  Share your experience with a vehicle photo and explore authentic reviews from Luxury Motors clients.
+                </p>
+              </div>
+              <a href="reviews.html" class="btn btn--outline-navy btn--sm">Open Public Reviews</a>
+            </div>
+
+            <div class="surface-card" style="margin-bottom: 1.5rem;">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-header__title">Write a Review</h3>
+                  <p class="card-header__sub">Select a vehicle to attach its showroom image automatically</p>
+                </div>
+              </div>
+
+              <div class="banner" id="dashReviewAlert" role="status" aria-live="polite" hidden></div>
+
+              <form id="dashReviewForm" class="form-grid" novalidate>
+                <div class="field">
+                  <label class="field__label" for="dashReviewCar">Vehicle *</label>
+                  <select id="dashReviewCar" class="field__select" required>
+                    <option value="">Choose a vehicle...</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label class="field__label">Rating *</label>
+                  <div class="dash-star-picker" id="dashReviewStarPicker" role="radiogroup" aria-label="Select rating"></div>
+                  <input type="hidden" id="dashReviewRating" value="5" />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="dashReviewName">Your Name *</label>
+                  <input type="text" id="dashReviewName" class="field__input" required placeholder="e.g. Ahmed Raza" />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="dashReviewEmail">Email (Optional)</label>
+                  <input type="email" id="dashReviewEmail" class="field__input" placeholder="Used to verify completed test drives" />
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="dashReviewImage">Car Image Path / URL (Optional)</label>
+                  <input type="text" id="dashReviewImage" class="field__input" placeholder="Leave blank for vehicle photo" />
+                </div>
+
+                <div class="field" style="display: flex; align-items: center; gap: 0.85rem;">
+                  <img id="dashReviewPreview" src="images/hero-car.jpg" alt="Selected car preview" class="dash-review-thumb" style="width: 100px; height: 62px;" />
+                  <span style="font-size: 0.78rem; color: #64748b;" id="dashReviewPreviewLabel">Selected car photo preview</span>
+                </div>
+
+                <div class="field field--full">
+                  <label class="field__label" for="dashReviewTitle">Review Headline *</label>
+                  <input type="text" id="dashReviewTitle" class="field__input" required maxlength="100" placeholder="e.g. Remarkable comfort and smooth dealership service" />
+                </div>
+
+                <div class="field field--full">
+                  <label class="field__label" for="dashReviewComment">Review *</label>
+                  <textarea id="dashReviewComment" class="field__textarea" rows="3" required maxlength="1000" placeholder="Share your experience with this vehicle..."></textarea>
+                </div>
+
+                <div class="form-actions field--full">
+                  <button type="reset" class="btn btn--outline-navy">Clear</button>
+                  <button type="submit" class="btn btn--gold" id="dashReviewSubmitBtn">Publish Review</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="surface-card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-header__title">Recent Reviews</h3>
+                  <p class="card-header__sub" id="dashReviewsSummaryText">Approved customer reviews with vehicle photos</p>
+                </div>
+              </div>
+              <div id="dashReviewsList" class="dash-review-cards">
+                <div class="state-box" style="grid-column: 1 / -1;">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading customer reviews...</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <!-- ========== VIEW 5: MY PROFILE ========== -->
           <section class="view-section" id="view-profile" aria-labelledby="profileHeading">
             <div class="section-intro">
@@ -739,5 +836,6 @@
     <!-- Scripts -->
     <script src="js/api.js"></script>
     <script src="js/dashboard.js"></script>
+    <script src="js/dashboard-reviews.js"></script>
   </body>
 </html>

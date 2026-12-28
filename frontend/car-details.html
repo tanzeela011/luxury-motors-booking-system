@@ -18,6 +18,7 @@
 
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -42,6 +43,7 @@
           <a href="index.html" class="nav-link">Home</a>
           <a href="cars.html" class="nav-link">Our Cars</a>
           <a href="car-details.html" class="nav-link">Car Details</a>
+          <a href="reviews.html" class="nav-link">Reviews</a>
           <a href="contact.html" class="nav-link">Contact</a>
         </nav>
 
@@ -247,6 +249,78 @@
         </div>
       </section>
 
+      <!-- Vehicle Customer Reviews -->
+      <section class="section section--ivory" id="carReviewsSection" aria-labelledby="carReviewsHeading">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Owner &amp; Guest Feedback</span>
+              <h2 class="heading-lg" id="carReviewsHeading">Reviews for This Vehicle</h2>
+            </div>
+            <a href="reviews.html" id="carAllReviewsLink" class="text-link">
+              View All Reviews
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="review-summary review-summary--compact" id="carReviewSummary"></div>
+
+          <div class="reviews-grid" id="carReviewsGrid"></div>
+
+          <div class="review-form-inline">
+            <div class="review-inline-header">
+              <div>
+                <span class="eyebrow" style="margin-bottom: 0.25rem;">Leave Feedback</span>
+                <h3 class="heading-md">Rate This Vehicle</h3>
+              </div>
+              <div class="review-inline-car">
+                <img id="carReviewThumb" src="images/hero-car.jpg" alt="Selected vehicle" />
+                <div>
+                  <div style="font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-deep);">Reviewing</div>
+                  <strong id="carReviewCarLabel" style="font-size: 0.92rem;">Luxury Motors Vehicle</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="alert" id="carReviewAlert" role="status" aria-live="polite"></div>
+
+            <form id="carReviewForm" class="form-grid" novalidate>
+              <div class="field field--full">
+                <span class="field__label">Your Rating *</span>
+                <div class="star-picker" id="carReviewStarPicker" role="radiogroup" aria-label="Vehicle star rating"></div>
+                <input type="hidden" id="carReviewRatingValue" value="5" />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="carReviewName">Your Name *</label>
+                <input type="text" id="carReviewName" class="field__input" required placeholder="e.g. Ayesha Khan" />
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="carReviewEmail">Email (Optional)</label>
+                <input type="email" id="carReviewEmail" class="field__input" placeholder="Used to verify completed test drives" />
+              </div>
+
+              <div class="field field--full">
+                <label class="field__label" for="carReviewTitle">Review Headline *</label>
+                <input type="text" id="carReviewTitle" class="field__input" required maxlength="100" placeholder="Summarize your experience..." />
+              </div>
+
+              <div class="field field--full">
+                <label class="field__label" for="carReviewComment">Your Review *</label>
+                <textarea id="carReviewComment" class="field__textarea" rows="3" required maxlength="1000" placeholder="Share your impressions of this vehicle and dealership experience..."></textarea>
+              </div>
+
+              <div class="field field--full" style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn--gold" id="carReviewSubmitBtn">Submit Review</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
       <!-- Related Vehicles -->
       <section class="section section--white">
         <div class="container">
@@ -343,6 +417,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="cars.html">Our Cars</a></li>
               <li><a href="car-details.html">Car Details</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>
@@ -383,5 +458,6 @@
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
     <script src="js/car-details.js"></script>
+    <script src="js/reviews.js"></script>
   </body>
 </html>

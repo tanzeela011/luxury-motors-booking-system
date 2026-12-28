@@ -242,6 +242,118 @@
     return res?.data || null;
   }
 
+  /**
+   * Ensures every review object exposes a consistent `id` property,
+   * normalized `car` object, and resolved `displayImage`.
+   */
+  function normalizeReview(review) {
+    if (!review || typeof review !== "object") return review;
+    const normalizedCar =
+      review.car && typeof review.car === "object" ? normalizeCar(review.car) : review.car;
+    return {
+      ...review,
+      id: review.id || review._id,
+      car: normalizedCar,
+      displayImage:
+        review.carImage ||
+        (normalizedCar && typeof normalizedCar === "object" ? normalizedCar.image : "") ||
+        "images/hero-car.jpg",
+    };
+  }
+
+  /**
+   * GET /api/reviews with optional filters:
+   * { carId, rating, status, search, sort }
+   */
+  async function getReviews(params = {}) {
+    const query = new URLSearchParams();
+    if (params.carId && params.carId !== "all") query.set("carId", params.carId);
+    if (params.rating && params.rating !== "all") query.set("rating", String(params.rating));
+    if (params.status) query.set("status", params.status);
+    if (params.search && params.search.trim()) query.set("search", params.search.trim());
+    if (params.sort && params.sort !== "newest") query.set("sort", params.sort);
+
+    const qs = query.toString();
+    const res = await request(`/reviews${qs ? `?${qs}` : ""}`);
+    const list = Array.isArray(res?.data) ? res.data : [];
+    return {
+      reviews: list.map(normalizeReview),
+      summary: res?.summary || {
+        totalReviews: list.length,
+        averageRating: 0,
+        verifiedCount: 0,
+        breakdown: { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 },
+        statusCounts: { approved: 0, pending: 0, hidden: 0 },
+      },
+    };
+  }
+
+  /**
+   * GET /api/reviews/stats (overall + per-car rating aggregates)
+   */
+  async function getReviewStats() {
+    const res = await request("/reviews/stats");
+    return res?.data || {
+      overall: { totalReviews: 0, averageRating: 0, verifiedCount: 0 },
+      byCar: {},
+    };
+  }
+
+  /**
+   * POST /api/reviews
+   */
+  async function createReview(reviewData) {
+    const res = await request("/reviews", {
+      method: "POST",
+      body: JSON.stringify(reviewData),
+    });
+    return normalizeReview(res?.data);
+  }
+
+  /**
+   * PUT /api/reviews/:id
+   */
+  async function updateReview(id, reviewData) {
+    const res = await request(`/reviews/${encodeURIComponent(id)}`, {
+      method: "PUT",
+      body: JSON.stringify(reviewData),
+    });
+    return normalizeReview(res?.data);
+  }
+
+  /**
+   * PATCH /api/reviews/:id/status
+   */
+  async function updateReviewStatus(id, status) {
+    const res = await request(`/reviews/${encodeURIComponent(id)}/status`, {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    });
+    return {
+      review: normalizeReview(res?.data),
+      summary: res?.summary || null,
+    };
+  }
+
+  /**
+   * PATCH /api/reviews/:id/helpful
+   */
+  async function markReviewHelpful(id) {
+    const res = await request(`/reviews/${encodeURIComponent(id)}/helpful`, {
+      method: "PATCH",
+    });
+    return normalizeReview(res?.data);
+  }
+
+  /**
+   * DELETE /api/reviews/:id
+   */
+  async function deleteReview(id) {
+    return request(`/reviews/${encodeURIComponent(id)}`, {
+      method: "DELETE",
+    });
+  }
+
   // Shared formatting & security helpers
   function formatPrice(value) {
     return new Intl.NumberFormat("en-US", {
@@ -282,6 +394,13 @@
     getCustomers,
     getCustomerProfile,
     updateCustomerProfile,
+    getReviews,
+    getReviewStats,
+    createReview,
+    updateReview,
+    updateReviewStatus,
+    markReviewHelpful,
+    deleteReview,
     formatPrice,
     formatCompactValue,
     escapeHtml,

@@ -1,0 +1,1016 @@
+/* ==========================================================================
+   LUXURY MOTORS — Customer Reviews & Ratings Stylesheet
+   --------------------------------------------------------------------------
+   Self-contained additive stylesheet matching the existing Obsidian Black,
+   Warm Ivory White & Champagne Gold editorial design system.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Star Icons (Static & Interactive)
+   -------------------------------------------------------------------------- */
+.lm-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.lm-star {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  color: rgba(20, 20, 22, 0.18);
+  flex-shrink: 0;
+}
+
+.lm-star svg {
+  width: 100%;
+  height: 100%;
+}
+
+.lm-star--filled {
+  color: var(--gold);
+}
+
+.lm-stars--lg .lm-star {
+  width: 22px;
+  height: 22px;
+}
+
+.lm-stars--sm .lm-star {
+  width: 13px;
+  height: 13px;
+}
+
+.section--dark .lm-star,
+.review-summary--dark .lm-star {
+  color: rgba(244, 242, 236, 0.22);
+}
+
+.section--dark .lm-star--filled,
+.review-summary--dark .lm-star--filled {
+  color: var(--gold-light);
+}
+
+/* Interactive star picker inside Write-a-Review form */
+.star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0;
+}
+
+.star-picker__btn {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-light);
+  color: rgba(20, 20, 22, 0.26);
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.star-picker__btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.star-picker__btn.is-active,
+.star-picker__btn.is-hovered {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+.star-picker__btn:hover {
+  transform: translateY(-2px);
+}
+
+.star-picker__label {
+  margin-left: 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  min-width: 110px;
+}
+
+/* --------------------------------------------------------------------------
+   2. Subtle Rating Badge on Car Cards (index.html & cars.html)
+   -------------------------------------------------------------------------- */
+.car-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1;
+}
+
+.car-card__rating strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+/* --------------------------------------------------------------------------
+   3. Review Summary Panel (Average Score + Distribution Bars)
+   -------------------------------------------------------------------------- */
+.review-summary {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) 1fr minmax(180px, 240px);
+  gap: clamp(1.5rem, 3vw, 2.75rem);
+  align-items: center;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  margin-bottom: clamp(2rem, 4vw, 2.75rem);
+  box-shadow: var(--shadow-soft);
+}
+
+.review-summary--compact {
+  grid-template-columns: minmax(190px, 240px) 1fr;
+}
+
+.review-summary__score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-right: clamp(1rem, 2vw, 2rem);
+  border-right: 1px solid var(--border-light);
+}
+
+.review-summary__number {
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 5vw, 4.25rem);
+  font-weight: 500;
+  line-height: 0.95;
+  color: var(--text-dark);
+}
+
+.review-summary__number span {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.review-summary__meta {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.review-summary__meta strong {
+  color: var(--text-dark);
+}
+
+.rating-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.rating-bar-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 38px;
+  gap: 0.75rem;
+  align-items: center;
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 0.2rem 0.35rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s ease;
+}
+
+.rating-bar-row:hover,
+.rating-bar-row.is-active {
+  background-color: var(--gold-soft);
+}
+
+.rating-bar-row__label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  white-space: nowrap;
+}
+
+.rating-bar-row__track {
+  height: 7px;
+  background-color: rgba(20, 20, 22, 0.08);
+  overflow: hidden;
+  position: relative;
+}
+
+.rating-bar-row__fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-deep) 0%, var(--gold) 100%);
+  transition: width 0.5s var(--ease-luxury);
+}
+
+.rating-bar-row__count {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.review-summary__cta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: stretch;
+  text-align: center;
+  padding-left: clamp(1rem, 2vw, 1.75rem);
+  border-left: 1px solid var(--border-light);
+}
+
+.review-summary__verified {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.review-summary__verified strong {
+  color: var(--success);
+}
+
+/* --------------------------------------------------------------------------
+   4. Review Cards Grid (With Car Images)
+   -------------------------------------------------------------------------- */
+.reviews-toolbar {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 0.85fr 0.9fr auto;
+  gap: 1rem;
+  align-items: end;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.35rem, 2.4vw, 2rem);
+}
+
+.reviews-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.review-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-white);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition),
+    border-color var(--transition);
+}
+
+.review-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+  border-color: rgba(200, 169, 110, 0.55);
+}
+
+.review-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background-color: var(--bg-obsidian);
+}
+
+.review-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+  transition: transform 0.6s var(--ease-luxury);
+}
+
+.review-card:hover .review-card__img {
+  transform: scale(1.045);
+}
+
+.review-card__car-pill {
+  position: absolute;
+  left: 0.85rem;
+  bottom: 0.85rem;
+  max-width: calc(100% - 1.7rem);
+  padding: 0.35rem 0.7rem;
+  background: rgba(10, 10, 11, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(200, 169, 110, 0.38);
+  color: var(--text-light);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-card__car-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+.review-card__verified-badge {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.28rem 0.6rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1f4b37;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid rgba(47, 107, 79, 0.28);
+}
+
+.review-card__verified-badge svg {
+  width: 12px;
+  height: 12px;
+}
+
+.review-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.35rem 1.45rem 1.25rem;
+  gap: 0.7rem;
+}
+
+.review-card__rating-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.review-card__score-text {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+  letter-spacing: 0.08em;
+}
+
+.review-card__date {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.review-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  font-weight: 600;
+  line-height: 1.22;
+  color: var(--text-dark);
+}
+
+.review-card__comment {
+  font-size: 0.9rem;
+  line-height: 1.68;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.review-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding-top: 0.9rem;
+  margin-top: 0.35rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.review-card__author {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.review-card__avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-obsidian);
+  color: var(--gold-light);
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  display: grid;
+  place-items: center;
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.review-card__author-name {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.review-card__author-loc {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.helpful-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  padding: 0.4rem 0.72rem;
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-light);
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.helpful-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.helpful-btn:hover:not(:disabled),
+.helpful-btn.is-voted {
+  color: var(--gold-deep);
+  border-color: var(--gold);
+  background: var(--gold-soft);
+}
+
+/* --------------------------------------------------------------------------
+   5. Write-a-Review Form & Live Car Image Preview
+   -------------------------------------------------------------------------- */
+.review-form-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.82fr) 1.38fr;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  align-items: start;
+}
+
+.review-car-preview {
+  background: var(--bg-obsidian);
+  color: var(--text-light);
+  border: 1px solid var(--border-dark);
+  border-top: 3px solid var(--gold);
+  overflow: hidden;
+  position: sticky;
+  top: calc(var(--nav-height) + 1.5rem);
+}
+
+.review-car-preview__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #070708;
+}
+
+.review-car-preview__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.25s ease;
+}
+
+.review-car-preview__body {
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.review-car-preview__eyebrow {
+  font-size: 0.66rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.review-car-preview__title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--bg-white);
+  line-height: 1.15;
+  margin-bottom: 0.55rem;
+}
+
+.review-car-preview__meta {
+  font-size: 0.82rem;
+  color: var(--text-light-muted);
+  margin-bottom: 1rem;
+}
+
+.review-car-preview__tip {
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: rgba(244, 242, 236, 0.68);
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.review-form-panel {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold);
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+}
+
+.review-form-inline {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-top: 3px solid var(--gold);
+  padding: clamp(1.5rem, 3vw, 2rem);
+  margin-top: 2rem;
+}
+
+.review-inline-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.review-inline-car {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.review-inline-car img {
+  width: 78px;
+  height: 50px;
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+}
+
+/* --------------------------------------------------------------------------
+   6. Car Image Lightbox Modal
+   -------------------------------------------------------------------------- */
+.lm-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(7, 7, 8, 0.9);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.lm-lightbox[hidden] {
+  display: none;
+}
+
+.lm-lightbox__inner {
+  position: relative;
+  max-width: 920px;
+  width: 100%;
+  background: var(--bg-obsidian);
+  border: 1px solid var(--border-dark);
+  padding: 0.75rem;
+  box-shadow: var(--shadow-deep);
+}
+
+.lm-lightbox__img {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: cover;
+}
+
+.lm-lightbox__caption {
+  padding: 0.85rem 0.4rem 0.25rem;
+  color: var(--text-light-muted);
+  font-size: 0.86rem;
+  text-align: center;
+}
+
+.lm-lightbox__close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  background: rgba(10, 10, 11, 0.85);
+  color: var(--text-light);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.lm-lightbox__close:hover {
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   7. Dark Section Accent Overrides (Homepage Showcase)
+   -------------------------------------------------------------------------- */
+.section--dark .review-card {
+  background-color: var(--bg-charcoal);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.section--dark .review-card:hover {
+  border-color: var(--gold);
+}
+
+.section--dark .review-card__title {
+  color: var(--text-light);
+}
+
+.section--dark .review-card__comment,
+.section--dark .review-card__date,
+.section--dark .review-card__author-loc {
+  color: var(--text-light-muted);
+}
+
+.section--dark .review-card__author-name {
+  color: var(--text-light);
+}
+
+.section--dark .review-card__score-text {
+  color: var(--gold-light);
+}
+
+.section--dark .review-card__footer {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.section--dark .helpful-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: var(--text-light-muted);
+}
+
+.section--dark .helpful-btn:hover:not(:disabled),
+.section--dark .helpful-btn.is-voted {
+  background: rgba(200, 169, 110, 0.16);
+  border-color: var(--gold);
+  color: var(--gold-light);
+}
+
+/* --------------------------------------------------------------------------
+   8. Dashboard Review Helpers (Customer & Admin Dashboards)
+   -------------------------------------------------------------------------- */
+.dash-review-thumb {
+  width: 68px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(11, 24, 48, 0.12);
+  flex-shrink: 0;
+}
+
+.dash-review-cell {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+/* Admin Portal — Manage Reviews Table Spacing */
+#view-reviews .bookings-toolbar {
+  gap: 1.15rem;
+  margin-bottom: 1.35rem;
+}
+
+#view-reviews .bookings-toolbar__right {
+  gap: 0.75rem;
+}
+
+.admin-reviews-table {
+  table-layout: fixed;
+  min-width: 960px;
+}
+
+.admin-reviews-table th {
+  padding: 0.95rem 1rem;
+  white-space: nowrap;
+}
+
+.admin-reviews-table td {
+  padding: 1.2rem 1rem;
+  vertical-align: top;
+  border-bottom: 1px solid #e6ebf2;
+  line-height: 1.45;
+}
+
+.admin-reviews-table th:first-child,
+.admin-reviews-table td:first-child {
+  padding-left: 1.4rem;
+}
+
+.admin-reviews-table th:last-child,
+.admin-reviews-table td:last-child {
+  padding-right: 1.4rem;
+}
+
+.admin-reviews-table .col-review-vehicle {
+  width: 23%;
+}
+
+.admin-reviews-table .col-review-customer {
+  width: 17%;
+}
+
+.admin-reviews-table .col-review-content {
+  width: 34%;
+}
+
+.admin-reviews-table .col-review-status {
+  width: 11%;
+}
+
+.admin-reviews-table .col-review-actions {
+  width: 15%;
+}
+
+.admin-reviews-table .dash-review-thumb {
+  width: 76px;
+  height: 50px;
+  border-radius: 5px;
+}
+
+.admin-review-vehicle-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.admin-review-vehicle-name {
+  font-weight: 600;
+  color: var(--navy-900, #0b1830);
+  line-height: 1.35;
+  overflow-wrap: break-word;
+}
+
+.admin-review-customer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.admin-review-customer__email {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+
+.admin-review-customer__badge {
+  margin-top: 0.3rem;
+}
+
+.admin-review-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding-right: 0.5rem;
+}
+
+.admin-review-rating-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  line-height: 1.2;
+}
+
+.admin-review-stars {
+  color: #b78e46;
+  letter-spacing: 1.5px;
+  font-size: 0.92rem;
+}
+
+.admin-review-title {
+  font-weight: 600;
+  color: var(--navy-900, #0b1830);
+  line-height: 1.35;
+}
+
+.admin-review-comment {
+  white-space: normal;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+.admin-review-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.admin-review-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+  max-width: 112px;
+}
+
+.admin-review-actions .btn--sm {
+  width: 100%;
+  justify-content: center;
+  padding: 0.44rem 0.78rem;
+}
+
+.dash-review-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dash-review-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid rgba(11, 24, 48, 0.09);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dash-review-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(11, 24, 48, 0.08);
+}
+
+.dash-review-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0b1830;
+  overflow: hidden;
+}
+
+.dash-review-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.dash-review-card__badge {
+  position: absolute;
+  left: 0.65rem;
+  bottom: 0.65rem;
+  padding: 0.26rem 0.6rem;
+  background: rgba(11, 24, 48, 0.85);
+  color: #f4f2ec;
+  border: 1px solid rgba(200, 169, 110, 0.45);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+.dash-review-card__body {
+  padding: 1rem 1.15rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.dash-review-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.dash-review-card__title {
+  font-family: var(--font-serif, "Cormorant Garamond", serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #0b1830;
+  line-height: 1.25;
+}
+
+.dash-review-card__text {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: #4a5568;
+  flex: 1;
+}
+
+.dash-review-card__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid rgba(11, 24, 48, 0.08);
+  font-size: 0.76rem;
+  color: #64748b;
+}
+
+.dash-star-picker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.dash-star-picker .star-picker__btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Responsive Breakpoints
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews-toolbar {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .review-summary {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .review-summary__cta {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    padding-left: 0;
+    padding-top: 1.25rem;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .review-form-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .review-car-preview {
+    position: static;
+  }
+}
+
+@media (max-width: 820px) {
+  .dash-review-cards {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-grid,
+  .reviews-grid--two,
+  .reviews-toolbar,
+  .review-summary,
+  .review-summary--compact {
+    grid-template-columns: 1fr;
+  }
+
+  .review-summary__score {
+    border-right: none;
+    border-bottom: 1px solid var(--border-light);
+    padding-right: 0;
+    padding-bottom: 1.25rem;
+  }
+
+  .review-summary__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .review-card__footer {
+    flex-wrap: wrap;
+  }
+
+  .star-picker__btn {
+    width: 34px;
+    height: 34px;
+  }
+}

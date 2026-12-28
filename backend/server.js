@@ -7,6 +7,7 @@ import carRoutes from "./routes/carRoutes.js";
 import contactRoutes from "./routes/contactRoutes.js";
 import bookingRoutes from "./routes/bookingRoutes.js";
 import customerRoutes from "./routes/customerRoutes.js";
+import reviewRoutes from "./routes/reviewRoutes.js";
 import { getAllCustomers } from "./controllers/customerController.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
@@ -47,6 +48,7 @@ app.use("/api/cars", carRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/bookings", bookingRoutes);
 app.use("/api/customer", customerRoutes);
+app.use("/api/reviews", reviewRoutes);
 app.get("/api/customers", getAllCustomers);
 
 // -------------------- Frontend --------------------

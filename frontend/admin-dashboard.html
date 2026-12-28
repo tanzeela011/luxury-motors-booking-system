@@ -21,6 +21,7 @@
     <!-- Reuse Sapphire base theme from Customer Dashboard + Admin-only extensions -->
     <link rel="stylesheet" href="css/dashboard.css" />
     <link rel="stylesheet" href="css/admin-dashboard.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
   </head>
   <body>
     <a class="skip-link" href="#adminMain">Skip to admin content</a>
@@ -113,6 +114,14 @@
               <path d="M12 7v5l3 2" />
             </svg>
             <span>Manage Schedules</span>
+          </button>
+
+          <button type="button" class="nav-item" data-view="reviews">
+            <svg class="nav-item__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65">
+              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z" />
+            </svg>
+            <span>Manage Reviews</span>
+            <span class="nav-item__badge" id="sidebarPendingReviewsBadge" hidden>0</span>
           </button>
         </nav>
 
@@ -570,6 +579,54 @@
               </div>
             </div>
           </section>
+          <!-- ========== VIEW 7: MANAGE REVIEWS ========== -->
+          <section class="view-section" id="view-reviews" aria-labelledby="manageReviewsHeading">
+            <div class="section-intro">
+              <div>
+                <h2 class="section-intro__title" id="manageReviewsHeading">Manage Reviews</h2>
+                <p class="section-intro__sub">
+                  Moderate customer reviews and ratings, verify car photos, approve pending submissions, or remove inappropriate posts.
+                </p>
+              </div>
+              <span class="result-pill"><strong id="adminReviewsCount">0</strong> reviews</span>
+            </div>
+
+            <div class="bookings-toolbar">
+              <div class="segmented-tabs" role="tablist" aria-label="Filter reviews by status">
+                <button type="button" class="segmented-tab is-active" role="tab" aria-selected="true" data-admin-review-status="all">All</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-admin-review-status="Approved">Approved</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-admin-review-status="Pending">Pending</button>
+                <button type="button" class="segmented-tab" role="tab" aria-selected="false" data-admin-review-status="Hidden">Hidden</button>
+              </div>
+
+              <div class="bookings-toolbar__right">
+                <input
+                  type="search"
+                  id="adminReviewSearchInput"
+                  class="field__input booking-search"
+                  placeholder="Search reviewer, car, headline..."
+                  aria-label="Search reviews"
+                />
+                <select id="adminReviewRatingFilter" class="field__select booking-sort" aria-label="Filter by rating">
+                  <option value="all">All Ratings</option>
+                  <option value="5">5 Stars</option>
+                  <option value="4">4 Stars</option>
+                  <option value="3">3 Stars</option>
+                  <option value="2">2 Stars</option>
+                  <option value="1">1 Star</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="surface-card surface-card--flush">
+              <div id="adminReviewsContainer">
+                <div class="state-box">
+                  <span class="spinner" aria-hidden="true"></span>
+                  <p>Loading customer reviews...</p>
+                </div>
+              </div>
+            </div>
+          </section>
         </main>
       </div>
     </div>
@@ -769,5 +826,6 @@
     <!-- Scripts -->
     <script src="js/api.js"></script>
     <script src="js/admin-dashboard.js"></script>
+    <script src="js/admin-reviews.js"></script>
   </body>
 </html>

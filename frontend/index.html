@@ -20,6 +20,7 @@
     <!-- Stylesheets -->
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/reviews.css" />
   </head>
   <body>
     <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -44,6 +45,7 @@
           <a href="index.html" class="nav-link">Home</a>
           <a href="cars.html" class="nav-link">Our Cars</a>
           <a href="car-details.html" class="nav-link">Car Details</a>
+          <a href="reviews.html" class="nav-link">Reviews</a>
           <a href="contact.html" class="nav-link">Contact</a>
         </nav>
 
@@ -348,6 +350,35 @@
         </div>
       </section>
 
+      <!-- Customer Reviews Showcase -->
+      <section class="section section--dark" id="reviews" aria-labelledby="homeReviewsHeading">
+        <div class="container">
+          <div class="section-header" data-reveal>
+            <div>
+              <span class="eyebrow">Client Stories</span>
+              <h2 class="heading-lg" id="homeReviewsHeading">Customer Reviews &amp; Ratings</h2>
+              <p class="lead" id="homeReviewsAvg" style="margin-top: 0.65rem; display: inline-flex; align-items: center; gap: 0.55rem;"></p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+              <a href="reviews.html#writeReviewSection" class="btn btn--outline-gold btn--sm">Write a Review</a>
+              <a href="reviews.html" class="text-link">
+                All Reviews
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div class="reviews-grid" id="homeReviewsGrid">
+            <div class="loading-state" role="status" aria-live="polite" style="background: var(--bg-charcoal); border-color: rgba(255,255,255,0.1); color: var(--text-light-muted);">
+              <span class="spinner" aria-hidden="true"></span>
+              <p>Loading customer reviews...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Portal Selection Section -->
       <section class="section section--white" id="portals" aria-labelledby="portalsHeading">
         <div class="container">
@@ -454,6 +485,7 @@
               <li><a href="index.html">Home</a></li>
               <li><a href="cars.html">Our Cars</a></li>
               <li><a href="car-details.html">Car Details</a></li>
+              <li><a href="reviews.html">Reviews</a></li>
               <li><a href="contact.html">Contact</a></li>
             </ul>
           </div>
@@ -494,5 +526,6 @@
     <script src="js/api.js"></script>
     <script src="js/main.js"></script>
     <script src="js/cars.js"></script>
+    <script src="js/reviews.js"></script>
   </body>
 </html>

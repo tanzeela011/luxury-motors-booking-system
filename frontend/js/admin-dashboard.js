@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     customers: { eyebrow: "Customer Directory", title: "Manage Customers" },
     dealerships: { eyebrow: "Dealership Network", title: "Manage Dealerships" },
     schedules: { eyebrow: "Schedule Management", title: "Manage Schedules" },
+    reviews: { eyebrow: "Review Moderation", title: "Manage Reviews" },
   };
 
   const DEFAULT_TIME_SLOTS = [

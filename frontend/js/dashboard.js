@@ -18,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
     "browse-cars": { eyebrow: "Latest Car Collection", title: "Browse Cars" },
     "my-bookings": { eyebrow: "Active Appointments", title: "My Bookings" },
     "booking-history": { eyebrow: "Booking Archive", title: "Booking History" },
+    reviews: { eyebrow: "Customer Feedback", title: "Customer Reviews" },
     profile: { eyebrow: "Customer Profile", title: "My Profile" },
   };
 
